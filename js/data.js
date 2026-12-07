@@ -109,7 +109,7 @@ const CATEGORIES = {
       { id: 'winter', title: '겨울등의 비밀 — 별빛 씨앗 스튜디오', date: '2025-2 팀 프로젝트 · AI 동화책 브랜드', thumb: 'winter-mockup.png' },
       { id: 'chungo', title: '청오, 춘천을 담다 — 차상찬 엽서', date: '2024-1 팀 프로젝트 · 일러스트 엽서', thumb: 'chungo-card4.png' },
       { id: 'sunground', title: '땅볕 — SUN ON THE GROUND', date: '2025-1 팀 프로젝트 · 브랜드 디자인', thumb: 'sun-comic.png' },
-      { id: 'mementorium', title: 'MEMENTORIUM — 메멘토리움', date: '2026-2 팀 프로젝트 · 픽셀 웹 게임', thumb: 'memento-house.png' },
+      { id: 'mementorium', title: 'MEMENTORIUM — 메멘토리움', date: '2026-2 팀 프로젝트 · 픽셀 웹 게임', thumb: 'memento-web-top.png' },
     ],
   },
   experience: {
@@ -1054,8 +1054,8 @@ const PROJECTS = {
 
   mementorium: {
     cat: 'interactive', title: 'MEMENTORIUM — 메멘토리움',
-    heroes: ['memento-house.png', 'memento-room.png', 'memento-album.png', 'memento-beach.png'],
-    heroRatio: '16 / 9', heroBg: '#000',
+    heroes: ['memento-web-top.png', 'memento-house.png', 'memento-room.png', 'memento-album.png', 'memento-beach.png'],
+    heroRatio: '1440 / 900', heroBg: '#0d0b16',
     headline: '2026-2 팀 프로젝트 · 픽셀 웹 게임',
     body: [
       ['sub', '[ Team Project ]'],
