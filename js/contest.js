@@ -1,0 +1,221 @@
+/* MW 팜 품평회: 젖소 주인이 작품을 한 장씩 들고 보여 줌
+   글은 아래 ENTRIES에서 고치면 됨. say 한 줄 심사평, sum 설명, did 맡은 일, jobs 팀에서 맡은 일(1이면 내가 함) */
+const ENTRIES = [
+  { id: 'diinye', name: '디인예', say: '먼저 와 있던 곳, 먼저 가 있을 곳', sum: '디지털인문예술전공의 브랜드. 학생과 교수님을 인터뷰해 찾은 말은 "먼저"였다. 그 말을 굵은 글자와 한 발 앞선 파란 점 하나로 줄였다.', did: '브랜드 기획, 로고, 책, 웹' },
+  { id: 'dah', name: '흐르는 경계', say: '디지털과 인문의 교차점, 그 유동적인 사유', sum: '흘러내리는 금속 인물로 디자인, 인문학, 예술의 경계가 녹아 섞이는 순간을 그린 전시 포스터. 어둠 속에서 붉은 금속이 정면을 응시한다.', did: '기획, 이미지, 글자' },
+  { id: 'geumsaek', name: '금색 서정', say: '지혜의 밤을 밝히는 황금빛 기록', sum: '한림대학교 일송기념도서관의 장서표. 아그리파와 이오니아 기둥을 가는 선으로 그리고, 밤하늘의 달과 구름을 곁에 두었다. 남색과 금색만으로 완성했다.', did: '그림, 글자, 구성' },
+  { id: 'psyche', name: 'PSYCHE-TYPE', say: '숨겨진 내면을 활자로 기록하다', sum: '게임 <콜 오브 듀티>의 쾨니히를 분석해 그의 손글씨를 상상한 서체 두 벌, 필기체와 인쇄체를 만들었다. 포스터는 기밀 서류처럼 꾸몄고, 서체를 나눠 주는 한국어와 영어 사이트도 열었다.', did: '서체, 포스터, 웹사이트' },
+  { id: 'mementorium', name: '메멘토리움', say: '떠난 이의 물건에 제자리를 찾아 준다', sum: '좋아하던 캐릭터가 떠난 방에 들어가 유품을 정리하는 픽셀 웹 게임. 물건을 어떻게 놓느냐에 따라 여섯 가지 결말로 나뉜다.', jobs: [['기획과 진행 구조', 1], ['웹 게임 개발', 1], ['픽셀 그림', 1], ['포스터', 1], ['이미지 일부', 0]] },
+  { id: 'silhouette', name: '지성의 실루엣', say: '다비드상을 거친 판화로 새기다', sum: '도서관에 서 있는 다비드상을 검은 실루엣으로 줄이고, 그 위에 판화의 거친 결을 얹은 장서표. 흑과 백, 그리고 붉은 낙관 하나.', did: '기획, 그림, 글자' },
+  { id: 'gyeop', name: '겹', say: '이야기가 별의 자리에 놓이다', sum: '한국의 옛 이야기와 유물을 별자리처럼 잇고, 그 가운데에 세계를 품은 천문도를 둔 전시 포스터. 지역과 세계가 한 하늘 아래 겹친다.', did: '기획, 이미지 연출, 구성' },
+  { id: 'chok', name: '촉', say: '차가운 데이터가 온기를 입는 순간', sum: '투명하던 컴퓨터가 손끝에 닿자 색으로 물든다. 사람과 기계가 처음 만나는 감각을 불교의 말 "촉"으로 풀어낸 전시 포스터.', did: '기획, 이미지, 글자' },
+  { id: 'donghae', name: '동해사경', say: '동해의 네 가지 풍경', sum: '해, 청룡, 물결, 붉은 매화. 동해시의 상징 네 가지를 민화처럼 네 단으로 쌓은 장서표.', did: '기획, 이미지 연출, 글자' },
+  { id: 'sinho', name: '신호', say: '우주까지 닿는 말, 연결', sum: '지역의 목소리가 우주로 퍼져 나가는 풍경을 3D로 만든 전시 포스터. 아래쪽 점과 선은 한글 "연결"을 옮긴 모스부호다.', did: '3D, 부호 디자인, 구성' },
+  { id: 'gongmyeong', name: '공명', say: '파동과 파동이 만나 함께 울린다', sum: '가운데에서 시작된 울림이 동심원으로 퍼져 나가는 전시 포스터. 겹치는 선도, 반짝이는 글자도 일러스트레이터만으로 그렸다.', did: '그래픽, 글자, 구성' },
+  { id: 'chardesign', name: '캐릭터 디자인', say: '다시 그리고, 부탁받고, 처음부터 만들다', sum: '세 단계로 나아간 캐릭터 작업. 있던 캐릭터를 내 그림체로 다시 그리고, 기관을 위한 로봇 노아를 제안하고, 마지막으로 세계관까지 직접 만든 유즈메를 세웠다.', did: '캐릭터 디자인, 일러스트' },
+  { id: 'seocheon', name: '서천일화', say: '이승도 저승도 아닌 꽃밭의 진실', sum: '한국 신화를 다시 읽은 어드벤처 게임의 로고와 타이틀. 게임 속 꽃을 단순한 기호로 바꾸고, 글자 끝은 꽃가지처럼 날카롭게 뻗게 했다.', jobs: [['로고와 꽃 심볼', 1], ['타이틀 글자', 1], ['책 목업', 1]] },
+  { id: 'tagger', name: 'You are a tagger', say: '잔혹한 동화, 오싹한 영혼 술래잡기', sum: '레드벨벳의 <피카부> 뮤직비디오를 추리 보드게임으로 옮긴 작업. 거친 검은 바탕에 화려한 액자를 둘러 저택의 분위기를 카드에 담았다.', jobs: [['캐릭터 카드', 1], ['아이템 카드 5종', 1], ['글자 디자인', 1]] },
+  { id: 'i-like', name: 'I LIKE', say: '차가운 금속 속에 숨은 뜨거운 영혼', sum: '까칠하지만 예술을 사랑하는 징징이를 크롬 조각으로 만든 포스터. 차가운 겉과 뜨거운 속을 금속의 빛으로 보여 준다.', did: '3D, 글자, 구성' },
+  { id: 'x-gon', name: "X Gon' Give It To Ya", say: '가사를 벽에 갈긴 포스터', sum: 'DMX의 노래에서 출발한 타이포그래피 포스터. 거친 가사의 힘을 그래피티 글자와 노이즈로 옮겼다.', did: '글자 제작, 포스터' },
+  { id: 'leon-pro', name: '레옹', say: '한 사람의 옆얼굴에 담은 고독과 만남과 이별', sum: '영화 <레옹>의 이야기를 한 인물의 실루엣 안에 시간 순서대로 쌓은 포스터. 선글라스와 총구가 두 사람의 관계를 말없이 알려 준다.', did: '기획, 포스터' },
+  { id: 'leon', name: '레옹 타이틀 영상', say: '이름이 곧 삶이 된다', sum: '영화 <레옹>을 위해 새로 만든 타이틀 시퀀스. 글자 안으로 장면이 흐르고, 음악의 박자에 맞춰 이름이 나타난다.', did: '기획, 모션, 편집' },
+  { id: 'dfoo', name: '디푸', say: '큰 발자국으로 미래를 여는 개척자', sum: '빅풋에서 태어난 전공 캐릭터 제안. 몸은 최대한 단순하게, 발은 최대한 크게 그렸다. 한 걸음이 길이 되도록.', did: '캐릭터, 굿즈 디자인' },
+  { id: 'blender', name: '2000년대 미니룸', say: '그 시절 소녀의 방을 통째로 옮기다', sum: '침대와 컴퓨터부터 잡지, 게임기, 스티커까지 하나하나 모델링한 3D 방. 벽지와 바닥에 질감을 입혀 그때의 공기를 되살렸다.', did: '모델링, 질감, 조명' },
+  { id: 'pnr', name: 'POINT OF NO RETURN', say: '전쟁이 끝난 뒤에도 돌아오지 못한 사람', sum: '총을 쏘는 재미 대신 전쟁 뒤의 공허를 걷는 3D 게임. 집으로 가는 길을 익숙하면서도 낯선 꿈처럼 만들었다.', did: '이야기, 맵, 프로그래밍' },
+  { id: 'webbook', name: '연우의 대모험', say: '언제 어디서든 펼치는 작은 동화책', sum: '직접 쓰고 그린 동화를 웹에서 읽을 수 있게 만들었다. 책장을 넘기고, 낭독을 듣고, 크리스마스에는 특별한 쪽이 열린다.', did: '글, 그림, 웹사이트' },
+  { id: 'cheonsang', name: '천상재판', say: '지옥이 가득 차 하늘에서 재판을 연다', sum: '불교의 지옥 이야기를 새로 쓴 웹툰. 학교폭력 가해자였던 아이가 다섯 대왕 앞에 선다.', jobs: [['주인공과 변호사', 1], ['다섯 대왕', 1], ['세계관 그림', 1], ['웹툰 한 컷', 1]] },
+  { id: 'chungo', name: '청오, 춘천을 담다', say: '문필가 차상찬의 글 속 장면', sum: '차상찬이 남긴 글을 엽서로 옮긴 작업. 연필과 목탄으로 그린 듯한 흑백 그림에 그 장면의 문장을 함께 실었다.', jobs: [['엽서 그림 일곱 장', 1], ['포스터 속 뒷모습', 1], ['포스터 구성', 0], ['카드뉴스와 사이트', 0]] },
+  { id: 'dripbag', name: '김유정 문학커피', say: '소설 속 옥토끼가 커피를 내린다', sum: '김유정의 소설 다섯 편을 담은 드립백 커피. 소설의 가장 중요한 장면마다 사람 대신 토끼가 서 있다.', jobs: [['토끼 마스코트', 1], ['앞면 5종의 토끼 그림', 1], ['발표 자료', 1], ['배경과 뒷면', 0]] },
+  { id: 'olympos', name: '올림포스의 눈과 동심의 여신', say: '아이들의 웃음소리를 사랑하는 여신', sum: '눈의 여신 프뤽사를 만든 작업. 흰 머리와 붉은 눈, 서리 낀 옷으로 겨울과 동심을 한 사람 안에 담았다.', jobs: [['캐릭터 디자인', 1], ['전신 그림', 1], ['소품 그림', 1]] },
+  { id: 'sunground', name: '땅볕', say: '햇볕이 닿은 땅의 온기', sum: '일상의 빈 곳에 스며드는 인테리어 브랜드. 로고와 색을 정하고, 브랜드 캐릭터 땅콩이의 첫 만남을 네컷만화로 그렸다.', jobs: [['로고와 색', 1], ['캐릭터 땅콩이', 1], ['네컷만화', 1], ['웹사이트와 포스터', 0]] },
+  { id: 'reader', name: '어쩌다 발견한 독자', say: '버려진 엑스트라에게 독자가 나타났다', sum: '드라마 <어쩌다 발견한 하루>의 뒤를 상상한 스핀오프 기획. 이야기가 끝난 세계에 남겨진 인물들의 다음을 그렸다.', jobs: [['발표 자료', 1], ['주연 세 명 그림', 1], ['9화부터 16화 스토리보드', 1], ['포스터', 1]] },
+  { id: 'winter', name: '겨울등의 비밀', say: '내 불빛을 나누어 주는 아이', sum: '끝없이 눈이 내리는 마을의 동화책과, 수익을 아이들에게 기부하는 동화 브랜드를 함께 기획했다. 삽화는 Gemini로 만들고 그림체를 맞춰 다듬었다.', jobs: [['표지와 삽화', 1], ['책 편집과 로고', 1], ['발표 자료', 1], ['동화 글, 영상, 굿즈', 0]] },
+  { id: 'supporters', name: '박물관 서포터즈', say: '예술과 사람을 잇는 주황색 선', sum: '한림대학교 박물관에서 일하며 만든 전시 포스터와 홍보물. 주황색 선 하나가 작품과 작품 사이를 지나간다.', did: '포스터, 홍보물' },
+  { id: 'researcher', name: '박물관 캐릭터 뮤지온', say: '유물 두 점에서 태어난 캐릭터', sum: '한림대학교 박물관 보조연구원으로 만든 캐릭터. 오리모양토기와 향로 박산로가 파란 새 가족이 되었다.', did: '캐릭터, 교육 활동지' },
+].filter(f => PROJECTS[f.id]);
+/* 목업: 원본 바로 다음 그림으로 나옴. 만드는 법은 _draft/mock/mock.py (실제 파일은 images/*.webp) */
+const MOCK = {
+  diinye: [['mock-diinye-poster.png', '전시장 벽에 걸린 포스터 목업'], ['mock-diinye-book.png', '브랜드북 목업']],
+  dah: [['mock-dah.png', '전시장에 걸린 포스터 목업']],
+  geumsaek: [['mock-geumsaek.png', '도서관 액자 목업'], ['mock-geumsaek-book.png', '책에 붙인 장서표 목업']],
+  psyche: [['mock-psyche.png', '수사 책상에 놓인 포스터 목업']],
+  'i-like': [['mock-i-like.png', '밤거리에 붙은 포스터 목업']],
+  tagger: [['mock-tagger.png', '실물 카드 목업']],
+  seocheon: [['mock-seocheon.png', '금박 책과 심볼 카드 목업']],
+  olympos: [['mock-olympos.png', '눈 내린 신전에 걸린 포스터 목업']]
+};
+
+const LINK = { 'Visit Exhibition': '전시 보기', 'Visit Contest': '공모전 보기', 'View Game Guide': '게임 설명서', 'Visit Game Site': '게임 사이트', 'View Trivia': '뒷이야기', 'Visit Typeface Site (KR)': '서체 사이트', 'Visit Typeface Site (EN)': '서체 사이트 영문', 'Read the Book': '동화책 읽기', 'View Postcard Set': '엽서 모두 보기', 'Visit Brand Site': '브랜드 사이트', 'Brand Website': '브랜드 사이트', 'Play Game': '게임 하기', 'Game Website': '게임 소개', 'View Details': '작업 과정' };
+const shots = id => {
+  const p = PROJECTS[id], a = [...(p.heroes || (p.hero ? [p.hero] : []))];
+  if (MOCK[id]) a.splice(1, 0, ...MOCK[id].map(m => m[0]));
+  p.body.forEach(([t, v]) => { if (t === 'img') a.push(v); if (t === 'slides' || t === 'imgs') a.push(...v); });
+  if (!p.hero && !p.heroes && !p.video && ITEM[id] && ITEM[id].thumb) a.unshift(ITEM[id].thumb);
+  return [...new Set(a)];
+};
+const MAIN = { seocheon: 'a7652d_9430dbc254204d90a2b1134870096aa2~mv2.png', olympos: 'a7652d_dc4504ffe1574174897ac6df33cd01f1~mv2.png', dfoo: 'dfoo-character.png', chardesign: 'cd-yuzume-sheet.png', dripbag: 'drip-1.png', researcher: 'museon-duck.png', tagger: 'a7652d_e177e3d76ace4976a0700395c0eb5792~mv2.png' };
+const mainOf = id => MAIN[id] || shots(id)[0] || ITEM[id].thumb;
+const HEAD = { Role: '맡은 일', Meaning: '뜻', 'Design Concept': '디자인 의도', Contribution: '기여한 점', Project: '작업', Target: '읽을 사람', Story: '이야기', Characters: '인물', 'Site Structure': '사이트 구성', 'Package Design': '패키지 디자인', Postcards: '엽서', Logline: '한 줄 줄거리', Narrative: '서사', 'Character Design': '캐릭터 디자인', 'Graphic Design': '그래픽 디자인', Typeface: '서체', Storytelling: '이야기', 'Design Intent': '디자인 의도', 'How to Play': '노는 법', 'Key Features': '특징', World: '세계관', Webtoon: '웹툰', Synopsis: '줄거리', 'Story Structure': '이야기 구조', Storyboard: '스토리보드', Poster: '포스터', Brand: '브랜드', Concept: '콘셉트', 'Brand Book': '브랜드 책', Process: '과정', Lighting: '조명', Game: '게임', 'Logo &amp; Symbol': '로고와 심볼', 'Five Trials': '다섯 번의 재판', 'Character Goods': '굿즈', Distribution: '배포', 'Story Pages': '동화 장면', 'AI Production Process': 'AI 제작 과정', 'Production &amp; Marketing': '제작과 홍보', Exercises: '연습 작업', 'Death Message': '죽음의 문구', 'Visual Narrative': '화면 속 이야기', 'Card Deck Design': '카드 디자인' };
+const clean = s => esc(s.replace(/^[※\s]*[\[<]\s*/, '').replace(/\s*[\]>]\s*$/, '').replace(/\s*\]\s*:?\s*/, ' '));
+const para = s => s.split('\n').map(l => { const m = l.match(/^[•\s]*\[\s*(.+?)\s*\]\s*[|:]?\s*(.*)$/); return m ? `<p class="pt"><b>${esc(m[1])}</b>${esc(m[2])}</p>` : `<p>${esc(l.replace(/^•\s*/, ''))}</p>`; }).join('');
+
+const N = ENTRIES.length, IDX = Object.fromEntries(ENTRIES.map((f, i) => [f.id, i]));
+const pic = n => `images/farm/${n}.webp?3`;
+const RIB = { 최우수상: 'red', 우수상: 'blue', 장려상: 'yellow' };
+const win = id => BIO.awards.find(a => a.link === id);
+const stage = $('#stage'), load = $('#load'), face = $('#face'), card = $('#card'), over = $('#over');
+let at = -1, box = null, moving = [], run = 0;
+
+/* ---------- 자리 잡기: 모두 무대 높이 S에 맞춰 커지고 작아짐 ---------- */
+const tall = () => innerWidth <= innerHeight;
+function frame(ratio) {
+  const W = innerWidth, H = innerHeight, t = tall(), S = t ? H * .565 : H, top = t ? H * .055 : 0, cx = t ? W / 2 : W * .34;
+  const maxW = t ? W * .8 : W * .5, maxH = S * .615;
+  let h = maxH, w = h * ratio; if (w > maxW) { w = maxW; h = w / ratio; }
+  return { S, top, cx, w, h, x: cx - w / 2, y: top + S * .252 };
+}
+function place(ratio) {
+  const b = box = frame(ratio || (box && box.ratio) || .707); b.ratio = ratio || b.w / b.h;
+  stage.style.setProperty('--s', b.S + 'px');
+  stage.style.setProperty('--cx', b.cx + 'px'); stage.style.setProperty('--top', b.top + 'px');
+  const c = load.querySelector('.work:last-child'); if (c) { fit(c, b); c.classList.toggle('wide', !tall() && b.x + b.w + b.S * .15 > innerWidth * .66); }
+}
+const fit = (c, b) => Object.assign(c.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' });
+
+/* ---------- 고양이가 작품을 끌고 감 ---------- */
+const CATS = [['cheese-walk', -1, .2], ['heung-run', -1, .25], ['kkam-run', 1, .27]]; // 그림, 원래 보는 쪽, 크기
+const hop = (from, to, n, tilt = 1.6) => Array.from({ length: n + 1 }, (_, i) => ({ transform: `translate(${from + (to - from) * i / n}px, ${i === n ? 0 : i % 2 ? -7 : 0}px) rotate(${i === n ? 0 : i % 2 ? tilt : -tilt}deg)`, easing: 'step-end' }));
+const cat = (i, d) => { const [n, dir, s] = CATS[i % 3], im = new Image(); im.src = pic(n); im.alt = ''; im.className = 'cat'; im.style.width = box.S * s + 'px'; im.style.setProperty('--f', dir * -d); im.style[d > 0 ? 'right' : 'left'] = '88%'; return im; };
+const stop = () => { moving.forEach(a => a.finish()); moving = []; };
+const go = (el, frames, ms, delay = 0) => { const a = el.animate(frames, { duration: ms, delay, fill: 'both' }); moving.push(a); return a.finished.catch(() => {}); };
+
+function make(f) {
+  const c = document.createElement('div'), p = PROJECTS[f.id], a = win(f.id), src = img(p.video ? p.poster : mainOf(f.id));
+  c.className = 'work';
+  c.innerHTML = `<button type="button" class="art" aria-label="${esc(f.name)} ${p.video ? '영상 보기' : '크게 보기'}"><img src="${src}" alt="${esc(f.name)}" draggable="false">${p.video ? '<span class="play">영상 보기</span>' : ''}</button>
+    <img class="grip l" src="${pic('grip-l')}" alt="" draggable="false"><img class="grip r" src="${pic('grip-r')}" alt="" draggable="false">
+    ${a ? `<div class="rib" aria-hidden="true"><img src="${pic('rib-' + RIB[a.prize])}" alt="" draggable="false"><span>${a.prize.replace('최우수상', '최우수')}</span></div>` : ''}`;
+  c.querySelector('.art').onclick = () => p.video ? openOver(`<div class="view"><button type="button" class="x">닫기</button><video src="${p.video}" poster="${src}" controls autoplay playsinline></video></div>`, f.name) : viewer(shots(f.id), f.name, shots(f.id).indexOf(mainOf(f.id)));
+  return c;
+}
+const ready = i => i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; });
+
+async function show(i) {
+  if (i === at) return;
+  const me = ++run, f = ENTRIES[i], d = at < 0 ? 1 : (i - at + N) % N <= N / 2 ? 1 : -1, first = at < 0;
+  at = i; document.title = `${f.name} | MW 팜 품평회`; $('#cnt').textContent = `${i + 1} / ${N}`;
+  const c = make(f), im = c.querySelector('.art img');
+  await ready(im); if (me !== run) return;
+  stop(); [...load.children].slice(0, -1).forEach(o => o.remove());
+  const old = load.lastElementChild; 
+  load.append(c); place(im.naturalWidth / im.naturalHeight || .707);
+  fill(f);
+  [i + 1, i + 2, i - 1].forEach(j => { const g = ENTRIES[(j + N) % N]; new Image().src = img(PROJECTS[g.id].video ? PROJECTS[g.id].poster : mainOf(g.id)); });
+  if (still || first) { if (old) old.remove(); return; }
+  if (old) {
+    old.inert = true; old.classList.add('gone'); old.append(cat(i, d));
+    go(old, hop(0, -d * (innerWidth * .75 + old.offsetWidth), 13), 720).then(() => old.remove());
+  }
+  const k = cat(i + 1, d); c.classList.add('come'); c.append(k);
+  await go(c, hop(d * innerWidth, 0, 14), 820, 240);
+  c.classList.remove('come'); if (me !== run) return k.remove();
+  await go(k, hop(0, -d * innerWidth, 12, 4).map(q => ({ ...q, transform: q.transform + ` scaleX(${k.style.getPropertyValue('--f')})` })), 700); k.remove();
+}
+
+/* ---------- 심사표 ---------- */
+function fill(f) {
+  const p = PROJECTS[f.id], a = win(f.id), n = shots(f.id).length, y = yearOf(f.id).replace('-1', '년 1학기').replace('-2', '년 2학기');
+  const did = f.jobs ? f.jobs.filter(j => j[1]).map(j => j[0]).join(', ') : f.did;
+  card.innerHTML = `<h2>${esc(f.name)}</h2>
+    <p class="say">${esc(f.say)}</p>
+    ${a ? `<p class="won ${RIB[a.prize]}">${esc(a.title)} <b>${a.prize}</b></p>` : ''}
+    <p class="did">${y ? `<span>${/년/.test(y) ? y : y + '년'}</span>` : ''}${f.jobs ? '팀에서 맡은 일은 ' : ''}${esc(did)}</p>
+    <div class="acts"><button type="button" class="main" data-read="${f.id}">작품 설명 읽기</button>${n > 1 ? `<button type="button" data-shot="${f.id}">그림 ${n}장</button>` : ''}${(p.links || []).filter(l => !/^project/.test(l[1])).slice(0, 2).map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(LINK[l] || l)}</a>`).join('')}</div>`;
+  card.scrollTop = 0;
+}
+
+/* ---------- 크게 보기, 설명, 명단 ---------- */
+let from = null, pics = [], pi = 0;
+const rest = [$('#barn')];
+function openOver(html, name) { from = document.activeElement; over.innerHTML = html; over.setAttribute('aria-label', name); over.hidden = false; over.scrollTop = 0; rest.forEach(r => r.inert = true); $('.x', over).focus(); }
+function closeOver() { if (over.hidden) return; over.hidden = true; over.innerHTML = ''; rest.forEach(r => r.inert = false); if (from && from.isConnected) from.focus(); }
+const flick = d => { if (pics.length < 2) return; pi = (pi + d + pics.length) % pics.length; $('.view img').src = img(pics[pi]); $('.view .cnt').textContent = `${pi + 1} / ${pics.length}`; };
+const viewer = (a, name, i = 0) => { pics = a; pi = Math.max(0, i); openOver(`<div class="view"><button type="button" class="x">닫기</button><img src="${img(a[pi])}" alt="${esc(name)}">${a.length > 1 ? `<div class="flick"><button type="button" data-f="-1">이전</button><span class="cnt">${pi + 1} / ${a.length}</span><button type="button" data-f="1">다음</button></div>` : ''}</div>`, name); };
+/* 작품 설명: 넓은 화면은 가로 종이. 왼쪽 그림, 오른쪽 글은 단으로 흐르고 넘치면 옆으로 넘김 */
+let page = 0, plates = [], pl = 0;
+function report(id) {
+  const p = PROJECTS[id], f = ENTRIES[IDX[id]], text = []; let last = [];
+  plates = []; const add = (v, h) => { last = v.map(s => ({ s, cap: h || '' })); plates.push(...last); };
+  add(p.heroes || (p.hero ? [p.hero] : [])); plates.splice(1, 0, ...(MOCK[id] || []).map(([s, cap]) => ({ s, cap }))); last = []; let head = '';
+  p.body.forEach(([t, v], i) => {
+    if (t === 'sub' || t === 'h') {
+      const h = /Tools/i.test(v) ? '쓴 도구' : /^\[?\s*(Team |Solo )?Project\s*\]?$/i.test(v.trim()) ? '' : HEAD[clean(v).trim()] || clean(v), nx = p.body[i + 1];
+      if (nx && /img|slides/.test(nx[0])) head = h; else if (h) text.push(`<h3>${h}</h3>`);
+    } else if (t === 'p') { if (!/^Project\s*:/.test(v)) text.push(para(v)); }
+    else if (t === 'cap') { if (last.length) last.forEach(q => { q.cap = esc(v); }); else text.push(`<p class="cp">${esc(v)}</p>`); }
+    else { add([].concat(v), head); head = ''; }
+  });
+  plates = plates.filter((q, i) => plates.findIndex(r => r.s === q.s) === i); if (!plates.length && !p.video) add([mainOf(id)]);
+  pl = 0; page = 0;
+  openOver(`<article class="report"><button type="button" class="x">닫기</button>
+    <div class="plate">${p.video ? `<video src="${p.video}" poster="${img(p.poster)}" controls playsinline preload="none"></video>` : `<button type="button" class="big" aria-label="그림 크게 보기"><img src="${img(plates[0].s)}" alt="${esc(f.name)}"></button><p class="pcap">${plates[0].cap}</p>${plates.length > 1 ? `<div class="turn"><button type="button" data-plate="-1">이전 그림</button><span class="pcnt">1 / ${plates.length}</span><button type="button" data-plate="1">다음 그림</button></div>` : ''}`}</div>
+    <div class="words"><h2>${esc(f.name)}</h2><p class="lead">${esc(f.sum)}</p><div class="flow" tabindex="0">${text.join('')}</div><div class="turn pages"><button type="button" data-page="-1">앞쪽</button><span class="gcnt"></span><button type="button" data-page="1">뒤쪽</button></div></div></article>`, f.name + ' 설명');
+  paging(0); if (document.fonts) document.fonts.ready.then(() => paging(0));
+}
+const pageW = w => w.clientWidth + parseFloat(getComputedStyle(w).columnGap || 0);
+function paging(d) {
+  const w = $('.flow', over); if (!w) return;
+  const wide = getComputedStyle(w).columnCount !== 'auto', n = wide ? Math.max(1, Math.ceil((w.scrollWidth - 4) / pageW(w))) : 1;
+  page = Math.max(0, Math.min(n - 1, page + d)); w.scrollLeft = page * pageW(w);
+  $('.pages', over).hidden = n < 2; $('.gcnt', over).textContent = `${page + 1} / ${n}`;
+  $$('[data-page]', over).forEach(b => { b.disabled = +b.dataset.page < 0 ? !page : page === n - 1; });
+}
+const plate = d => { if (plates.length < 2) return; pl = (pl + d + plates.length) % plates.length; $('.big img', over).src = img(plates[pl].s); $('.pcap', over).innerHTML = plates[pl].cap; $('.pcnt', over).textContent = `${pl + 1} / ${plates.length}`; };
+const roster = () => openOver(`<section class="roster"><button type="button" class="x">닫기</button><h2>출전 명단</h2><div class="picks"><button type="button" data-pick="all" aria-pressed="true">모두 ${N}점</button><button type="button" data-pick="won" aria-pressed="false">상 받은 작품 ${ENTRIES.filter(f => win(f.id)).length}점</button></div><ul>${ENTRIES.map(f => { const a = win(f.id), p = PROJECTS[f.id]; return `<li ${a ? 'data-won' : ''}><a href="#${f.id}" ${ENTRIES[at] === f ? 'aria-current="true"' : ''}><span class="th"><img src="${img(p.video ? p.poster : mainOf(f.id))}" alt="" loading="lazy">${a ? `<img class="r" src="${pic('rib-' + RIB[a.prize])}" alt="${a.prize}">` : ''}</span>${esc(f.name)}</a></li>`; }).join('')}</ul></section>`, '출전 명단');
+
+/* ---------- 조작 ---------- */
+const route = () => show(IDX[decodeURIComponent(location.hash.slice(1))] ?? 0);
+const move = d => { history.replaceState(null, '', '#' + ENTRIES[(at + d + N) % N].id); route(); };
+addEventListener('hashchange', () => { closeOver(); route(); });
+document.addEventListener('click', e => {
+  const q = s => e.target.closest(s); let b;
+  if ((b = q('[data-go]'))) move(+b.dataset.go);
+  else if ((b = q('[data-read]'))) report(b.dataset.read);
+  else if ((b = q('[data-shot]'))) viewer(shots(b.dataset.shot), ENTRIES[IDX[b.dataset.shot]].name);
+  else if ((b = q('[data-f]'))) flick(+b.dataset.f);
+  else if ((b = q('[data-page]'))) paging(+b.dataset.page);
+  else if ((b = q('[data-plate]'))) plate(+b.dataset.plate);
+  else if (q('.big')) viewer(plates.map(x => x.s), ENTRIES[at].name, pl);
+  else if (q('#list')) roster();
+  else if ((b = q('[data-pick]'))) { $$('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.roster li').forEach(l => { l.hidden = b.dataset.pick === 'won' && !('won' in l.dataset); }); }
+  else if (q('.x') || (!over.hidden && (e.target === over || e.target.classList.contains('view') || q('.roster a[aria-current]')))) closeOver();
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return closeOver();
+  if (e.target.closest('video')) return;
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+  if (over.hidden) move(d); else if ($('.view img')) flick(d); else if ($('.report')) paging(d);
+});
+let lock = 0, sum = 0;
+addEventListener('wheel', e => {
+  const t = performance.now(); if (e.target.closest('.flow') && !$('.pages', over).hidden) { if (t > lock && Math.abs(e.deltaY) > 8) { paging(Math.sign(e.deltaY)); lock = t + 350; } return; }
+  if (!over.hidden || e.ctrlKey || (e.target.closest('#card') && card.scrollHeight > card.clientHeight + 4)) return;
+  if (t < lock) { lock = Math.max(lock, t + 90); return; }
+  sum += e.deltaY; if (Math.abs(sum) > 50) { move(Math.sign(sum)); sum = 0; lock = t + 900; }
+}, { passive: true });
+let sx = null, sy;
+addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  if (sx === null || e.target.closest('video')) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.8) { const d = dx < 0 ? 1 : -1; if (over.hidden) move(d); else if ($('.view img')) flick(d); }
+}, { passive: true });
+addEventListener('resize', () => { place(); paging(0); });
+
+/* ---------- 주인 고개, 헛간 문 ---------- */
+let mx = .5; addEventListener('pointermove', e => { mx = e.clientX / innerWidth; });
+face.onclick = () => { if ($('.moo')) return; const s = document.createElement('span'); s.className = 'moo'; s.textContent = ['음메', '잘 키웠지? 음메', '음메에'][Math.random() * 3 | 0]; stage.append(s); setTimeout(() => s.remove(), 1500); };
+if (!still) { let n = 0; setInterval(() => { n++; face.style.setProperty('--a', (Math.max(-1, Math.min(1, (mx - .36) * 1.7)) * 6 + Math.sin(n * .3) * 1.5).toFixed(1) + 'deg'); }, 160); }
+place(); show(IDX[decodeURIComponent(location.hash.slice(1))] ?? 0);
+const doors = $('#doors');
+if (still) doors.remove(); else { const di = new Image(); di.src = pic('doors'); Promise.race([Promise.all([ready(di), ready($('#bg'))]), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => { doors.classList.add('open'); setTimeout(() => doors.remove(), 1500); }, 350)); }

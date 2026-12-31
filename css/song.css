@@ -1,0 +1,21 @@
+/* 노래 라디오 */
+#song { padding: 0; border: 0; background: none; cursor: pointer; color: #2a211a; font: 19px/1 "Do Hyeon", "Malgun Gothic", sans-serif; display: grid; justify-items: center; gap: 6px; -webkit-tap-highlight-color: transparent; }
+#song svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(1px 2px 0 rgba(40, 25, 10, .4)) drop-shadow(2px 5px 4px rgba(40, 25, 10, .3)); transform: rotate(-3deg); }
+#song span { padding: 6px 9px 4px; white-space: nowrap; background: #fffaf0; transform: rotate(1.5deg); clip-path: polygon(0 5%, 45% 0, 100% 6%, 98% 95%, 50% 100%, 1% 94%); }
+#song:hover span, #song.on span { background: #2a211a; color: #fffaf0; }
+#song:focus-visible { outline: 4px solid #d62d26; outline-offset: 4px; }
+#song .cone { transform-origin: 40px 56px; }
+#song.on svg { animation: radio 1.07s steps(1) infinite; }
+#song.on .cone { animation: cone .536s steps(1) infinite; }
+#song.on .pin { animation: pin 4s steps(9) infinite alternate; }
+@keyframes radio { 0% { transform: rotate(-5deg); } 50% { transform: rotate(3deg) translateY(-3px); } }
+@keyframes cone { 0% { transform: scale(1.14); } 50% { transform: scale(.94); } }
+@keyframes pin { to { transform: translateX(16px); } }
+#tabs .gone #song { position: absolute; left: 50%; bottom: 3%; width: min(84%, 13svh); margin-left: calc(min(84%, 13svh) / -2); z-index: 4; }
+#song.room { position: absolute; z-index: 15; right: 26px; top: 74px; width: 70px; font-size: 17px; gap: 4px; }
+@media (max-aspect-ratio: 1/1) {
+  #tabs .gone #song { width: 118%; margin-left: -59%; font-size: min(2.1svh, 5vw); }
+  #tabs .gone #song span { writing-mode: vertical-rl; padding: 5px 5px 5px 4px; }
+  #song.room { right: 12px; top: 58px; width: 52px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #song *, #song.on svg { animation: none !important; } }

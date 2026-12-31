@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>농장 우체통 | MW 팜</title>
+<meta name="description" content="그래픽 디자이너 이지현에게 편지를 보내세요.">
+<link rel="canonical" href="https://iam-jihyun.github.io/letter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MW 팜">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://iam-jihyun.github.io/letter.html">
+<meta property="og:title" content="농장 우체통 | MW 팜">
+<meta property="og:description" content="그래픽 디자이너 이지현에게 편지를 보내세요.">
+<meta property="og:image" content="https://iam-jihyun.github.io/images/og-farm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="젖소 머리를 한 농장 주인과 고양이, 젖소가 있는 MW 팜 전단지">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/farm/owner-head.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="css/rooms.css?v=8">
+<link rel="stylesheet" href="css/song.css?v=1">
+</head>
+<body class="letter">
+<div class="sky" aria-hidden="true"></div>
+<div class="hill" aria-hidden="true"></div><div class="field" aria-hidden="true"></div>
+<img class="cow" src="images/farm/cow-graze.webp?3" alt="">
+<header><a href="index.html">농장으로 나가기</a><a class="go" href="contest.html">품평회 구경</a></header>
+<main>
+  <div id="box" aria-hidden="true"><img class="open" src="images/farm/mail-open.webp" alt=""><img class="shut" src="images/farm/mail-shut.webp" alt=""></div>
+  <form class="send" novalidate>
+    <h1>농장 주인에게 편지 쓰기</h1>
+    <label>이름<input name="name" autocomplete="name" required></label>
+    <label>답장 받을 이메일<input name="email" type="email" autocomplete="email" required></label>
+    <label class="msg">하고 싶은 말<textarea name="message" rows="5"></textarea></label>
+    <div class="foot"><button type="submit">우체통에 넣기</button><p class="form-note" role="status"></p></div>
+  </form>
+  <div id="done" hidden tabindex="-1"><h2>고양이가 물고 갔어요</h2><p>편지는 농장 주인에게 잘 전해집니다.</p><button type="button" id="again">한 통 더 쓰기</button></div>
+</main>
+<div class="front" aria-hidden="true"></div>
+<p class="ways"><a id="mail"></a></p>
+<img id="env" src="images/farm/envelope.webp" alt="" hidden>
+<img id="cat" src="images/farm/cat-mail.webp?2" alt="" hidden>
+<script src="js/data.js?v=202612312100"></script>
+<script src="js/rooms.js?v=5"></script>
+<script src="js/song.js?v=2"></script>
+</body>
+</html>

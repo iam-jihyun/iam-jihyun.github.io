@@ -8,14 +8,14 @@ const categoryUrl = c => `category.html?c=${c}`;
 function header() {
   return `
   <header class="site-header">
-    <a class="logo" href="index.html">${esc(SITE.name)}</a>
+    <a class="logo" href="old.html">${esc(SITE.name)}</a>
     <nav class="header-right">
       <button class="avatar" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu">
         <img src="${img(SITE.avatar, 120)}" alt="">
         <img src="${img(SITE.avatarHover, 120)}" alt="">
       </button>
       <div class="site-menu" id="site-menu" hidden>
-        <a href="index.html">HOME</a>
+        <a href="old.html">HOME</a>
         <a href="about.html">BIO</a>
         <a href="portfolio.html">PORTFOLIO</a>
         <div class="sub">${CATEGORY_ORDER.map(c => `<a href="category.html?c=${c}">${esc(CATEGORIES[c].label)}</a>`).join('')}</div>
@@ -310,7 +310,7 @@ function renderAbout() {
 
     <section class="contact-info reveal">
       <h3>Phone<br>&amp; Email</h3>
-      <p>${esc(SITE.phone)}<br><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></p>
+      <p><a href="mailto:${SITE.email}">${esc(SITE.email)}</a></p>
     </section>
   </div>`);
   fitBioLine();

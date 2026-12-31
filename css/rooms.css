@@ -1,0 +1,102 @@
+/* MW 팜의 작은 방 둘: 신분증, 우체통 */
+:root { --paper: #fffaf0; --ink: #2a211a; --red: #c71f24; --blue: #1f4c9c; --yellow: #fabc1e; --pink: #fa9eb2; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { height: 100%; }
+body { min-height: 100%; overflow-x: hidden; color: var(--ink); font: 17px/1.6 "Wanted Sans Variable", "Malgun Gothic", sans-serif; word-break: keep-all; }
+button, a, input, textarea { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; }
+:focus-visible { outline: 4px solid var(--blue); outline-offset: 2px; }
+header { position: absolute; z-index: 20; top: 18px; left: 24px; right: 24px; display: flex; justify-content: space-between; }
+header a, #flip, .foot button, #again { padding: 10px 17px 7px; font: 22px/1.15 "Do Hyeon", sans-serif; background: var(--paper); text-decoration: none; clip-path: polygon(0 4%, 50% 0, 100% 5%, 98.8% 95%, 42% 100%, 1% 96%); }
+header a { transform: rotate(-1deg); } header .go { background: var(--yellow); transform: rotate(1.2deg); }
+header a:hover, #flip:hover, .foot button:hover, #again:hover { background: var(--ink); color: var(--paper); }
+header a:focus-visible, #flip:focus-visible, .foot button:focus-visible, #again:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--blue); }
+
+/* ---------- 신분증 ---------- */
+.owner { background: #869696 url(../images/farm/wall.webp) center/cover fixed; }
+.owner main { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 84px 20px 30px; perspective: 1800px; position: relative; overflow: hidden; }
+#card { --w: min(1040px, 90vw, calc((100svh - 196px) / .6)); position: relative; z-index: 2; width: var(--w); height: calc(var(--w) * .6); font-size: calc(var(--w) / 60); transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-1deg); transition: transform .15s linear; }
+#card.turned { transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + 180deg)) rotate(1deg); }
+#card, #card.turned { transition: transform .55s steps(9); }
+.side { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 1.5em; background: #f7ecd0; box-shadow: 0 0 0 .55em #fffaf0, 0 1.2em 2.2em rgba(15, 25, 25, .5); overflow: hidden; }
+.side::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(../images/farm/age.webp) center/100% 100%; mix-blend-mode: multiply; opacity: .75; }
+.back { transform: rotateY(180deg); padding: 1.7em 2.6em; }
+.front h1 { position: absolute; inset: 0 0 auto; height: 13.5%; padding: .17em 0 0 .62em; display: flex; align-items: center; font: 400 3.1em/1 "Do Hyeon"; background: var(--red); color: var(--paper); }
+#photo { position: absolute; left: 4%; top: 19.5%; width: 32.5%; height: 73%; padding: 0; background: #59657f; box-shadow: 0 0 0 .5em #fffaf0, .1em .5em 1em rgba(40, 20, 5, .4); }
+#photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+#photo .two { visibility: hidden; } #photo.on .two { visibility: visible; }
+.facts { position: absolute; left: 41.5%; right: 4.5%; top: 17.5%; }
+.name { font: 6.4em/1 "Do Hyeon"; } .name span { font-size: .37em; margin-left: .3em; white-space: nowrap; }
+.sign { margin-top: .3em; font: 3.7em/1.1 "Do Hyeon"; color: var(--red); white-space: nowrap; }
+.job { margin-top: .3em; font: 1.75em/1.25 "Do Hyeon"; }
+.txt span { white-space: nowrap; }
+.txt { margin-top: .65em; font-size: 1.36em; line-height: 1.5; font-weight: 500; }
+.tag { position: absolute; left: 41.5%; bottom: 7.5%; padding: .4em .7em .25em; font: 1.3em/1.15 "Do Hyeon"; background: var(--yellow); border-radius: .35em; }
+.tag span { margin-right: .5em; }
+.seal { position: absolute; right: 17%; bottom: 2.5%; width: 12%; transform: rotate(-13deg); mix-blend-mode: multiply; opacity: .88; }
+.seal circle { fill: none; stroke: var(--red); stroke-width: 5; } .seal circle + circle { stroke-width: 3; }
+.seal text { fill: var(--red); font-family: "Do Hyeon"; } .seal .r { font-size: 23px; } .seal .m { font-size: 39px; }
+.back h2 { font: 400 2.9em/1.1 "Do Hyeon"; }
+#wins { list-style: none; padding: 0; margin-top: .75em; display: grid; grid-template-columns: repeat(3, 1fr); gap: .55em 1.6em; }
+#wins a { display: grid; grid-template-columns: 3.1em 1fr; align-content: center; min-height: 6.6em; column-gap: .8em; text-decoration: none; }
+#wins img { grid-row: 1 / 4; width: 3.1em; align-self: center; }
+#wins b { font: 1.6em/1.12 "Do Hyeon"; align-self: end; } #wins span { font-size: 1.02em; line-height: 1.35; font-weight: 500; } #wins strong { font-size: 1.02em; line-height: 1.45; font-weight: 750; }
+#wins a:hover b { color: var(--red); text-decoration: underline; }
+.more { position: absolute; left: 2.6em; right: 2.6em; bottom: 1.7em; padding-top: .8em; border-top: .16em dashed var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6em; }
+.more dt { font: 1.5em/1.2 "Do Hyeon"; color: var(--red); } .more dd { margin: 0; font-size: 1.08em; line-height: 1.45; font-weight: 500; }
+#flip { position: relative; z-index: 3; background: var(--yellow); font-size: 25px; padding: 12px 22px 9px; }
+#flowers img { position: absolute; z-index: 1; filter: drop-shadow(2px 6px 5px rgba(20, 20, 20, .35)); }
+#flowers img:nth-child(1) { width: 38svh; left: calc(50% + min(520px, 45vw, 63svh) - 20svh); top: 3%; }
+#flowers img:nth-child(2) { width: 34svh; left: calc(50% - min(520px, 45vw, 63svh) - 15svh); top: 9%; }
+#flowers img:nth-child(3) { width: 42svh; left: calc(50% - min(520px, 45vw, 63svh) - 14svh); bottom: 0; }
+#flowers img:nth-child(4) { width: 25svh; left: calc(50% + min(520px, 45vw, 63svh) - 6svh); top: 40%; }
+#flowers img:nth-child(5) { width: 34svh; left: calc(50% + min(520px, 45vw, 63svh) - 16svh); bottom: -2%; z-index: 3; pointer-events: none; }
+
+/* ---------- 우체통 ---------- */
+.letter { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #62bdb9; }
+.sky, .hill, .field, .letter > .front { position: absolute; left: 0; right: 0; background-size: cover; background-position: 50% 0; }
+.sky { inset: 0; overflow: hidden; }
+.sky::before { content: ""; position: absolute; left: 20%; top: 46%; width: 300vmax; height: 300vmax; transform: translate(-50%, -50%); background: repeating-conic-gradient(from 3deg, #f9d56b 0 9deg, #f28a4b 9deg 18deg); }
+.hill { bottom: 0; height: 62%; background-image: url(../images/farm/hill.webp?3); }
+.field { bottom: 0; height: 47%; background-image: url(../images/farm/field.webp?3); }
+.letter > .front { bottom: 0; height: 13%; z-index: 4; pointer-events: none; background-image: url(../images/farm/front.webp?3); }
+.cow { position: absolute; left: 37%; bottom: 34%; width: 24svh; filter: drop-shadow(2px 5px 4px rgba(40, 25, 10, .35)); }
+.letter main { position: absolute; inset: 0; z-index: 3; }
+#box { position: absolute; left: 7vw; bottom: 3svh; height: 80svh; filter: drop-shadow(3px 8px 6px rgba(40, 25, 10, .4)); }
+#box img { height: 100%; display: block; } #box .shut { position: absolute; left: 0; bottom: 0; visibility: hidden; }
+#box.shut .open { visibility: hidden; } #box.shut .shut { visibility: visible; }
+#box.hop { animation: hop .4s steps(4); } @keyframes hop { 40% { transform: translateY(-14px) rotate(2deg); } }
+form.send, #done { position: absolute; right: 7vw; top: 50%; width: min(560px, 46vw); max-height: calc(100svh - 150px); margin-top: -10px; translate: 0 -50%; rotate: .7deg; padding: clamp(20px, 3.6svh, 38px) clamp(22px, 2.8vw, 42px); background: var(--paper); box-shadow: 0 10px 24px rgba(40, 25, 10, .4); overflow: auto; }
+form h1, #done h2 { font: 400 clamp(29px, 4.6svh, 42px)/1.1 "Do Hyeon"; }
+label { display: block; margin-top: clamp(9px, 1.8svh, 18px); font-weight: 650; }
+input, textarea { display: block; width: 100%; padding: 6px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-weight: 450; font-size: 18px; }
+textarea { resize: none; height: clamp(96px, 21svh, 190px); line-height: 34px; padding: 0 2px; border: 0; background: repeating-linear-gradient(transparent 0 32px, rgba(42, 33, 26, .38) 32px 34px) local; }
+input:focus, textarea:focus { outline: 0; background-color: #fdeeb9; }
+.foot { display: flex; align-items: center; gap: 14px; margin-top: clamp(12px, 2.4svh, 24px); }
+.foot button { background: var(--red); color: var(--paper); font-size: 25px; padding: 12px 20px 9px; white-space: nowrap; } .foot button:disabled { opacity: .55; }
+.form-note { font-weight: 600; line-height: 1.35; }
+#done p { margin: 10px 0 20px; font-size: 19px; } #done:focus { outline: 0; } #again { background: var(--yellow); }
+.ways { position: absolute; z-index: 6; right: 7vw; bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.ways a { padding: 5px 12px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; } .ways a:hover { background: var(--red); }
+#env { position: fixed; left: 0; top: 0; z-index: 12; } #cat { position: fixed; left: 0; top: 0; z-index: 13; width: min(40svh, 62vw); }
+
+@media (max-aspect-ratio: 1/1) {
+  body { font-size: 16px; }
+  header { top: 12px; left: 12px; right: 12px; } header a { font-size: 19px; padding: 9px 13px 6px; }
+  .owner main { padding: 66px 16px 18px; gap: 16px; }
+  #card { --w: min(90vw, 540px); height: max(calc(100svh - 168px), 590px); max-height: calc(var(--w) * 1.98); font-size: calc(var(--w) / 27); }
+  .front h1 { height: 8.5%; font-size: 1.95em; }
+  #photo { left: 24%; width: 52%; top: 11.5%; height: 36.5%; }
+  .facts { left: 6.5%; right: 6.5%; top: 51.5%; } .name { font-size: 3.7em; } .sign { font-size: 2.45em; } .job { font-size: 1.27em; } .txt { font-size: 1.05em; line-height: 1.5; margin-top: .6em; }
+  .tag { left: 6.5%; bottom: 3.5%; font-size: 1.15em; } .seal { width: 30%; right: 3%; bottom: 1.5%; }
+  .back { padding: 1.4em 1.4em; } .back h2 { font-size: 1.95em; } #wins { grid-template-columns: 1fr; gap: 0; margin-top: .5em; } #wins a { min-height: 3.55em; grid-template-columns: 1.7em 1fr auto; column-gap: .6em; } #wins img { width: 1.7em; grid-row: 1 / 3; } #wins b { font-size: 1.3em; } #wins strong { grid-area: 1 / 3; font-size: 1em; align-self: end; white-space: nowrap; } #wins span { grid-column: 2 / 4; font-size: 1em; }
+  .more { left: 1.4em; right: 1.4em; bottom: 1em; padding-top: .6em; grid-template-columns: 1fr; gap: .25em; } .more dt { font-size: 1.2em; } .more div { display: grid; grid-template-columns: 4.4em 1fr; } .more dd { font-size: 1em; }
+  #flowers img:nth-child(4) { display: none; } #flowers img:nth-child(n) { width: 42vw; } #flowers img:nth-child(1) { left: 72vw; top: 6%; } #flowers img:nth-child(2) { left: -20vw; top: 22%; } #flowers img:nth-child(3) { left: -14vw; bottom: 0; } #flowers img:nth-child(5) { left: 74vw; bottom: 0; z-index: 1; }
+  .letter { min-height: 660px; }
+  #box { height: 37svh; left: 5vw; bottom: auto; top: 62px; } .cow { left: auto; right: 4%; bottom: 66%; width: 40vw; } .hill { height: 72%; } .field { height: 62%; } .letter > .front { height: 9%; }
+  form.send, #done { left: 14px; right: 14px; width: auto; top: auto; bottom: 68px; translate: none; rotate: none; margin: 0; padding: 18px 18px 16px; } form h1, #done h2 { font-size: 27px; } label { margin-top: 8px; } textarea { height: 102px; } .foot { margin-top: 12px; }
+  .ways { left: 14px; right: 14px; bottom: 16px; justify-content: center; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 720px) { form.send { padding: 16px 30px; margin-top: 4px; } form h1 { font-size: 27px; } label { margin-top: 7px; line-height: 1.35; } input { padding: 3px 2px; } .foot { margin-top: 8px; } .foot button { font-size: 22px; padding: 9px 16px 6px; } textarea { height: 102px; } .letter { min-height: 560px; } .ways { bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { #card, #card.turned { transition: none; } #box.hop { animation: none; } }

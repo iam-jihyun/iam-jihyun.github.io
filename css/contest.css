@@ -1,0 +1,126 @@
+/* MW 팜 품평회: 헛간 안, 젖소 주인이 작품을 들고 서 있음 */
+:root { --paper: #fffaf0; --ink: #2a211a; --red: #c71f24; --blue: #1f4c9c; --yellow: #fabc1e; --cut: polygon(0 1.2%, 34% 0, 71% 1%, 100% 0, 99.4% 48%, 100% 99%, 60% 100%, 28% 98.8%, .5% 100%, 0 52%); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #3a1d14; }
+body { position: fixed; inset: 0; color: var(--ink); font: 17px/1.6 "Wanted Sans Variable", "Malgun Gothic", sans-serif; word-break: keep-all; }
+button, a { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; border: 0; }
+:focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; }
+#barn { position: absolute; inset: 0; overflow: hidden; }
+#bg { position: absolute; left: 0; top: 0; width: 107%; height: 107%; object-fit: cover; object-position: 50% 100%; }
+
+header { position: absolute; z-index: 20; inset: 18px 24px auto; display: flex; align-items: flex-start; font-family: "Do Hyeon", sans-serif; }
+header h1 { order: -1; font-size: 34px; font-weight: 400; line-height: 1; padding: 11px 18px 8px; background: var(--red); color: var(--paper); transform: rotate(-2deg); clip-path: polygon(0 5%, 45% 0, 100% 4%, 98.6% 96%, 50% 100%, .8% 95%); }
+header a, header button, nav button { padding: 9px 16px 7px; font: 21px/1.15 "Do Hyeon", sans-serif; background: var(--paper); color: var(--ink); text-decoration: none; clip-path: polygon(0 4%, 50% 0, 100% 5%, 98.8% 95%, 42% 100%, 1% 96%); }
+header a { margin-left: 14px; transform: rotate(.8deg); }
+header button { margin-left: auto; background: var(--yellow); transform: rotate(1.2deg); }
+header a:hover, header button:hover, nav button:hover { background: var(--ink); color: var(--paper); }
+header a:focus-visible, header button:focus-visible, nav button:focus-visible, .acts :focus-visible, .picks :focus-visible, .x:focus-visible, .flick :focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--blue); }
+
+/* 주인과 작품 */
+#stage { position: absolute; inset: 0; }
+#body, #face { position: absolute; left: var(--cx); transform: translateX(-50%); }
+#body { top: calc(var(--top) + var(--s) * .185); height: calc(var(--s) * .785); filter: drop-shadow(3px 7px 6px rgba(20, 8, 2, .55)); }
+#face { z-index: 1; padding: 0; background: none; top: calc(var(--top) + var(--s) * .035); height: calc(var(--s) * .217); transform: translateX(-50%) rotate(var(--a, 0deg)); transform-origin: 50% 90%; filter: drop-shadow(2px 4px 2px rgba(20, 8, 2, .5)); }
+#face img { height: 100%; display: block; }
+#load { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.work { position: absolute; }
+.work .art { pointer-events: auto; position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: var(--paper); box-shadow: 0 0 0 calc(var(--s) * .009) var(--paper), 5px 12px 22px rgba(20, 8, 2, .6); cursor: zoom-in; }
+.art img { width: 100%; height: 100%; display: block; }
+.play { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); padding: 6px 16px 4px; font: 22px "Do Hyeon"; background: var(--yellow); white-space: nowrap; }
+.grip { position: absolute; top: 56%; height: calc(var(--s) * .125); filter: drop-shadow(1px 4px 3px rgba(20, 8, 2, .5)); transition: opacity 0s; }
+.grip.l { left: 0; transform: translate(-46%, -50%); }
+.grip.r { right: 0; transform: translate(46%, -50%); }
+.gone .grip, .come .grip { opacity: 0; }
+.rib { position: absolute; right: 0; top: -4%; width: calc(var(--s) * .165); transform: translateX(80%) rotate(7deg); filter: drop-shadow(2px 6px 4px rgba(20, 8, 2, .5)); }
+.wide .rib { transform: translateX(28%) rotate(7deg); top: auto; bottom: calc(var(--s) * -.22); }
+.rib img { width: 100%; display: block; }
+.rib span { position: absolute; left: 50%; top: 28.5%; transform: translate(-50%, -46%); font: calc(var(--s) * .0275)/1 "Do Hyeon"; white-space: nowrap; }
+.work .cat { position: absolute; bottom: -7%; scale: var(--f) 1; filter: drop-shadow(2px 5px 3px rgba(20, 8, 2, .5)); }
+.moo { position: absolute; z-index: 5; left: calc(var(--cx) + var(--s) * .13); top: calc(var(--top) + var(--s) * .09); padding: 7px 14px 4px; font: 24px/1.1 "Do Hyeon"; background: var(--paper); transform: rotate(-3deg); }
+
+/* 심사표 */
+#card { position: absolute; z-index: 10; left: 66.5vw; right: 3vw; top: 50%; max-height: calc(100% - 230px); overflow: auto; transform: translateY(-54%) rotate(.6deg); padding: 34px 32px 32px; background: var(--paper); clip-path: var(--cut); }
+#card h2, .report h2, .roster h2 { font: 400 clamp(34px, 3.4vw, 54px)/1.08 "Do Hyeon", sans-serif; }
+.say { margin-top: 12px; font-size: clamp(19px, 1.55vw, 24px); font-weight: 650; line-height: 1.45; }
+.won { margin-top: 18px; padding: 9px 13px; color: #fff; background: var(--red); font-weight: 600; line-height: 1.45; }
+.won.blue { background: var(--blue); }
+.won.yellow { background: var(--yellow); color: var(--ink); }
+.won b { white-space: nowrap; }
+.did { margin-top: 16px; }
+.did span { display: block; font-weight: 700; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.acts > * { padding: 9px 15px 7px; font: 20px/1.2 "Do Hyeon"; background: #f1e3bf; text-decoration: none; }
+.acts .main { background: var(--ink); color: var(--paper); }
+.acts > :hover { background: var(--yellow); color: var(--ink); }
+nav { position: absolute; z-index: 20; left: 66.5vw; right: 3vw; bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+nav button { font-size: 25px; padding: 12px 20px 9px; }
+nav button:last-child { background: var(--yellow); }
+#cnt { font: 24px "Do Hyeon"; color: var(--paper); text-shadow: 0 2px 5px #000; white-space: nowrap; }
+
+/* 펼쳐 보는 종이 */
+#over { position: fixed; inset: 0; z-index: 50; overflow: auto; background: rgba(35, 14, 7, .9); overscroll-behavior: contain; }
+.x { position: fixed; z-index: 3; right: 24px; top: 18px; padding: 10px 18px 7px; font: 23px/1.1 "Do Hyeon"; background: var(--yellow); }
+.view { height: 100%; display: grid; place-items: center; padding: 64px 20px 76px; }
+.view > img, .view video { max-width: 100%; max-height: calc(100svh - 150px); object-fit: contain; background: var(--paper); }
+.flick { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; align-items: center; gap: 18px; color: var(--paper); font: 22px "Do Hyeon"; }
+.flick button { padding: 9px 20px 6px; font: inherit; background: var(--paper); color: var(--ink); }
+.report { display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); width: min(1560px, 95vw); height: min(900px, 100svh - 96px); margin: 68px auto 0; background: var(--paper); }
+.plate { min-height: 0; display: flex; flex-direction: column; padding: 28px; background: #ead9ae; }
+.big { flex: 1; min-height: 0; padding: 0; background: none; cursor: zoom-in; }
+.big img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 6px 12px rgba(40, 20, 5, .35)); }
+.plate video { width: 100%; margin: auto; background: #000; }
+.pcap { margin-top: 12px; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.45; } .pcap:empty { display: none; }
+.turn { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; font: 21px "Do Hyeon"; }
+.turn button { padding: 8px 15px 6px; font: inherit; background: var(--ink); color: var(--paper); } .turn button:hover { background: var(--red); } .turn button:disabled { opacity: .25; cursor: default; background: var(--ink); }
+.words { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 34px 44px 26px; }
+.lead { margin: 10px 0 20px; font-size: 19px; font-weight: 650; line-height: 1.55; }
+.flow { flex: 1; min-height: 0; columns: 2; column-gap: 44px; column-fill: auto; overflow: hidden; border-top: 3px solid var(--ink); padding-top: 4px; outline-offset: 6px; }
+.flow h3 { margin: 18px 0 4px; font: 400 25px/1.2 "Do Hyeon"; color: var(--red); break-after: avoid; }
+.flow p { margin-top: 7px; line-height: 1.62; orphans: 2; widows: 2; }
+.flow .pt { break-inside: avoid; } .flow .pt b { display: block; break-after: avoid; }
+.pages { justify-content: flex-end; }
+.roster { width: min(1280px, 95vw); margin: 34px auto; padding: 34px clamp(18px, 3vw, 44px) 46px; background: var(--paper); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 26px; }
+.picks button { padding: 8px 15px 6px; font: 20px "Do Hyeon"; background: #f1e3bf; }
+.picks [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.roster ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 30px 22px; }
+.roster a { display: block; text-align: center; text-decoration: none; font: 20px/1.2 "Do Hyeon"; }
+.th { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 200px; margin-bottom: 10px; }
+.th img { max-width: 100%; max-height: 100%; box-shadow: 0 2px 7px rgba(40, 20, 5, .4); }
+.th .r { position: absolute; right: 2px; bottom: -8px; height: 82px; box-shadow: none; }
+.roster a:hover, .roster a[aria-current] { color: var(--red); }
+.roster a:hover .th img:first-child { transform: rotate(-2deg) scale(1.04); }
+
+/* 헛간 문 */
+#doors { position: fixed; inset: 0; z-index: 90; perspective: 1500px; pointer-events: none; }
+#doors i { position: absolute; top: 0; bottom: 0; left: 0; width: 50.05%; background: #7c2418 url(../images/farm/doors.webp?3) 0 50% / 200% 100%; transform-origin: 0 50%; }
+#doors i + i { left: auto; right: 0; background-position: 100% 50%; transform-origin: 100% 50%; }
+#doors.open i { transition: transform 1.3s steps(13), opacity .2s 1.2s; transform: rotateY(-104deg); opacity: 0; }
+#doors.open i + i { transform: rotateY(104deg); }
+
+/* 세로 화면 */
+@media (max-aspect-ratio: 1/1) {
+  header { inset: 10px 10px auto; }
+  header h1 { font-size: 23px; padding: 8px 11px 5px; }
+  header a, header button { font-size: 17px; padding: 8px 10px 5px; }
+  header a { margin-left: 6px; }
+  #bg { object-position: 50% 0; }
+  .rib { top: auto; bottom: calc(var(--s) * -.17); right: 4%; transform: rotate(6deg); }
+  #card { left: 12px; right: 12px; top: 61.5svh; bottom: 62px; max-height: none; transform: none; padding: 13px 16px 10px; font-size: 16px; }
+  #card h2 { font-size: 28px; }
+  .say { margin-top: 5px; font-size: 18px; line-height: 1.35; }
+  .won { margin-top: 7px; padding: 5px 9px 4px; font-size: 14.5px; letter-spacing: -.02em; }
+  .won b { display: none; }
+  .did { margin-top: 7px; line-height: 1.4; }
+  .did span { display: inline; margin-right: 8px; }
+  .acts { margin-top: 9px; gap: 5px; }
+  .acts > * { font-size: 17px; padding: 8px 10px 5px; }
+  nav { left: 12px; right: 12px; bottom: 11px; }
+  nav button { font-size: 20px; padding: 11px 15px 8px; }
+  .report { display: block; height: auto; margin: 62px auto 24px; } .plate { padding: 16px; } .big { flex: none; } .big img { height: auto; max-height: 62svh; } .words { padding: 22px 20px 30px; } .flow { columns: auto; overflow: visible; }
+  .roster ul { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 22px 12px; }
+  .th { height: 130px; } .th .r { height: 58px; } .roster a { font-size: 17px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 640px) { #card { padding: 20px 24px; max-height: calc(100% - 160px); } nav { bottom: 14px; } .acts { margin-top: 12px; } }
