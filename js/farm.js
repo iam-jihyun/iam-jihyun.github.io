@@ -81,12 +81,12 @@ if (EN) CATS.forEach((c, i) => { c.say = [['meow', 'meeow'], ['mew', 'meow meow'
 let W = 1, H = 1;
 function place() {
   W = poster.clientWidth; H = poster.clientHeight;
-  const w = wide(), u = w ? H / 100 : W / 100, k = w ? 1 : 2;
+  const w = wide(), u = w ? H / 100 : Math.min(W / 100, H / 180), k = w ? 1 : 2;
   BANDS.forEach(([n, , a, b]) => { $(`[data-b=${n}]`).style.cssText += `;bottom:0;height:${(w ? a : b)[1]}%`; });
   PIECES.forEach(p => {
     const e = el[p[0]]; if (!e) return;
     const [l, b, s] = p[k];
-    e.style.left = l + '%'; e.style.bottom = b + '%'; e.style.width = s * u + 'px'; e.style.transform = `rotate(${p[4]}deg)`;
+    e.style.left = w ? l + '%' : l * W / 100 + s * (W / 100 - u) / 2 + 'px'; e.style.bottom = b + '%'; e.style.width = s * u + 'px'; e.style.transform = `rotate(${p[4]}deg)`;
   });
   CATS.forEach(c => { c.w = c.size * u * (w ? 1 : 1.05); c.el.style.width = c.w + 'px'; if (still) draw(c); });
 }

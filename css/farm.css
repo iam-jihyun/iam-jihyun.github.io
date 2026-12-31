@@ -62,13 +62,13 @@ h1 img:nth-child(3) { height: 104%; margin-left: 3cqh; transform: rotate(-2deg) 
   #sheet { inset: 3svh 4vw 2svh; }
   .sky::before { left: 58%; top: 45%; }
   h1 { height: auto; left: 3%; right: 3%; top: 3.5%; justify-content: center; }
-  h1 img { height: auto; width: 29cqw; }
-  h1 img:nth-child(2) { height: auto; width: 34cqw; margin-left: -2cqw; }
-  h1 img:nth-child(3) { height: auto; width: 32cqw; margin-left: 0; }
-  .line { font-size: 6.6cqw; left: 4%; }
+  h1 img { height: auto; width: min(29cqw, 16.11cqh); }
+  h1 img:nth-child(2) { height: auto; width: min(34cqw, 18.89cqh); margin-left: -2cqw; }
+  h1 img:nth-child(3) { height: auto; width: min(32cqw, 17.78cqh); margin-left: 0; }
+  .line { font-size: min(6.6cqw, 3.67cqh); left: 4%; }
   .line.a { top: 25.5%; }
   .line.b { top: 31%; left: 6%; }
-  .free { left: 74%; top: 32%; width: 22cqw; height: 22cqw; font-size: 6.4cqw; }
+  .free { left: 74%; top: 32%; width: min(22cqw, 12.22cqh); height: min(22cqw, 12.22cqh); font-size: min(6.4cqw, 3.56cqh); }
   #tabs a span { font-size: min(2.35svh, 5.6vw); }
   .age, .worn { background-size: 170% 100%; }
   .tape { width: 84px; height: 28px; }
@@ -83,6 +83,6 @@ h1 img:nth-child(3) { height: 104%; margin-left: 3cqh; transform: rotate(-2deg) 
 :lang(en) .free { font-size: 6cqh; }
 @media (max-aspect-ratio: 1/1) {
   :lang(en) h1 { height: auto; top: 5.5%; gap: 0; }
-  :lang(en) h1 img:nth-child(n) { width: 21cqw; height: auto; margin-left: 0; } :lang(en) h1 img:nth-child(2) { width: 26cqw; margin-left: -1.4cqw; } :lang(en) h1 img:nth-child(3) { width: 48cqw; }
-  :lang(en) .line { font-size: 5.8cqw; } :lang(en) .free { font-size: 6.4cqw; }
+  :lang(en) h1 img:nth-child(n) { width: min(21cqw, 11.67cqh); height: auto; margin-left: 0; } :lang(en) h1 img:nth-child(2) { width: min(26cqw, 14.44cqh); margin-left: -1.4cqw; } :lang(en) h1 img:nth-child(3) { width: min(48cqw, 26.67cqh); }
+  :lang(en) .line { font-size: min(5.8cqw, 3.22cqh); } :lang(en) .free { font-size: min(6.4cqw, 3.56cqh); }
 }
