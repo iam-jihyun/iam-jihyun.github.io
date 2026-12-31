@@ -1,5 +1,29 @@
 /* MW 팜 품평회: 젖소 주인이 작품을 한 장씩 들고 보여 줌
    글은 아래 ENTRIES에서 고치면 됨. say 한 줄 심사평, sum 설명, did 맡은 일, jobs 팀에서 맡은 일(1이면 내가 함) */
+/* 옛 사이트 보관함(ARCHIVE) 다섯 점: 글과 그림은 js/data.js의 archive에서 가져옴 */
+['shepherd', 'chicken', 'taengniji', 'xmas', 'chuncheon'].forEach((id, i) => {
+  const a = CATEGORIES.archive.items[i];
+  PROJECTS[id] = { cat: 'archive', title: a.title, headline: a.meta, hero: a.images[0], body: [['p', a.note], ...a.images.slice(1).map(v => ['img', v])] };
+});
+PROJECTS.chardesign.heroes.unshift('cd-cover.png');
+/* 미니룸은 이지현이 쓴 기획과 일기 그대로. 수업 실습은 따로 한 점 */
+PROJECTS.blender.body = [
+  ['sub', '2009년 9월 30일 목요일 (날씨: 바람)'],
+  ['p', '언니 방에서 컴퓨터로 옷 갈아입히기 게임을 하다가 거실에서 컴퓨터 의자로 놀았다. 그리고 언니 침대에 누웠다가 책상 두 번째 서랍에 숨겨둔 닌텐도 찾아서 바닥에서 했다. 책장에 있던 빅뱅 오빠들 잡지랑 스티커북도 꺼냈다. 재밌었다.'],
+  ['sub', '꼭 있어야 했던 것'], ['p', '컴퓨터 책상, 컴퓨터, 그리고 빅뱅 포스터.'],
+  ['sub', '만든 방향'], ['p', '2000년대를 그대로 가져왔다. 사실적이면서도 모델링한 느낌이 나게 했고, 가구 배치는 내 방을 참고했다.'],
+  ['img', 'm3d-in-computer.png'], ['cap', '컴퓨터에 켜 둔 옷 갈아입히기 게임'],
+  ['img', 'm3d-in-bed.png'], ['cap', '누워서 놀던 언니 침대'],
+  ['img', 'm3d-in-drawer.png'], ['cap', '닌텐도를 숨겨 뒀던 서랍'],
+  ['img', 'm3d-in-nintendo.png'], ['cap', '바닥에서 하던 닌텐도와 게임칩'],
+  ['img', 'm3d-in-floor.png'], ['cap', '꺼내 놓은 빅뱅 잡지'],
+  ['img', 'm3d-in-mp3.png'], ['cap', '책상 위 mp3, 서랍 속 마우스'],
+  ['img', 'm3d-in-shelf.png'], ['cap', '만화책과 문어, 곰 인형'],
+  ['img', 'm3d-in-board.png'], ['cap', '코르크보드와 2009년 달력'],
+  ['h', '조명'], ['slides', ['m3d-nap.png', 'm3d-evening.png', 'm3d-morning.png']], ['cap', '낮잠, 저녁, 아침. 시간마다 빛을 다르게 했다'],
+  ['sub', 'Tools'], ['p', 'Blender']];
+PROJECTS.practice3d = { cat: 'design', title: '3D 수업 실습', headline: PROJECTS.blender.headline, hero: 'm3d-bear.png', body: [
+  ['img', 'm3d-vase.png'], ['cap', '그리스 도자기, 그림을 입체에 입히기'], ['img', 'm3d-sink.png'], ['cap', '주방'], ['img', 'm3d-night.png'], ['cap', '욕실, 밤 조명'], ['img', 'm3d-table.png'], ['cap', '책상과 가구'], ['sub', 'Tools'], ['p', 'Blender']] };
 const ENTRIES = [
   { id: 'diinye', name: '디인예', say: '먼저 와 있던 곳, 먼저 가 있을 곳', sum: '디지털인문예술전공의 브랜드. 학생과 교수님을 인터뷰해 찾은 말은 "먼저"였다. 그 말을 굵은 글자와 한 발 앞선 파란 점 하나로 줄였다.', did: '브랜드 기획, 로고, 책, 웹' },
   { id: 'dah', name: '흐르는 경계', say: '디지털과 인문의 교차점, 그 유동적인 사유', sum: '흘러내리는 금속 인물로 디자인, 인문학, 예술의 경계가 녹아 섞이는 순간을 그린 전시 포스터. 어둠 속에서 붉은 금속이 정면을 응시한다.', did: '기획, 이미지, 글자' },
@@ -7,9 +31,7 @@ const ENTRIES = [
   { id: 'psyche', name: 'PSYCHE-TYPE', say: '숨겨진 내면을 활자로 기록하다', sum: '게임 <콜 오브 듀티>의 쾨니히를 분석해 그의 손글씨를 상상한 서체 두 벌, 필기체와 인쇄체를 만들었다. 포스터는 기밀 서류처럼 꾸몄고, 서체를 나눠 주는 한국어와 영어 사이트도 열었다.', did: '서체, 포스터, 웹사이트' },
   { id: 'mementorium', name: '메멘토리움', say: '떠난 이의 물건에 제자리를 찾아 준다', sum: '좋아하던 캐릭터가 떠난 방에 들어가 유품을 정리하는 픽셀 웹 게임. 물건을 어떻게 놓느냐에 따라 여섯 가지 결말로 나뉜다.', jobs: [['기획과 진행 구조', 1], ['웹 게임 개발', 1], ['픽셀 그림', 1], ['포스터', 1], ['이미지 일부', 0]] },
   { id: 'silhouette', name: '지성의 실루엣', say: '다비드상을 거친 판화로 새기다', sum: '도서관에 서 있는 다비드상을 검은 실루엣으로 줄이고, 그 위에 판화의 거친 결을 얹은 장서표. 흑과 백, 그리고 붉은 낙관 하나.', did: '기획, 그림, 글자' },
-  { id: 'gyeop', name: '겹', say: '이야기가 별의 자리에 놓이다', sum: '한국의 옛 이야기와 유물을 별자리처럼 잇고, 그 가운데에 세계를 품은 천문도를 둔 전시 포스터. 지역과 세계가 한 하늘 아래 겹친다.', did: '기획, 이미지 연출, 구성' },
   { id: 'chok', name: '촉', say: '차가운 데이터가 온기를 입는 순간', sum: '투명하던 컴퓨터가 손끝에 닿자 색으로 물든다. 사람과 기계가 처음 만나는 감각을 불교의 말 "촉"으로 풀어낸 전시 포스터.', did: '기획, 이미지, 글자' },
-  { id: 'donghae', name: '동해사경', say: '동해의 네 가지 풍경', sum: '해, 청룡, 물결, 붉은 매화. 동해시의 상징 네 가지를 민화처럼 네 단으로 쌓은 장서표.', did: '기획, 이미지 연출, 글자' },
   { id: 'sinho', name: '신호', say: '우주까지 닿는 말, 연결', sum: '지역의 목소리가 우주로 퍼져 나가는 풍경을 3D로 만든 전시 포스터. 아래쪽 점과 선은 한글 "연결"을 옮긴 모스부호다.', did: '3D, 부호 디자인, 구성' },
   { id: 'gongmyeong', name: '공명', say: '파동과 파동이 만나 함께 울린다', sum: '가운데에서 시작된 울림이 동심원으로 퍼져 나가는 전시 포스터. 겹치는 선도, 반짝이는 글자도 일러스트레이터만으로 그렸다.', did: '그래픽, 글자, 구성' },
   { id: 'chardesign', name: '캐릭터 디자인', say: '다시 그리고, 부탁받고, 처음부터 만들다', sum: '세 단계로 나아간 캐릭터 작업. 있던 캐릭터를 내 그림체로 다시 그리고, 기관을 위한 로봇 노아를 제안하고, 마지막으로 세계관까지 직접 만든 유즈메를 세웠다.', did: '캐릭터 디자인, 일러스트' },
@@ -20,7 +42,7 @@ const ENTRIES = [
   { id: 'leon-pro', name: '레옹', say: '한 사람의 옆얼굴에 담은 고독과 만남과 이별', sum: '영화 <레옹>의 이야기를 한 인물의 실루엣 안에 시간 순서대로 쌓은 포스터. 선글라스와 총구가 두 사람의 관계를 말없이 알려 준다.', did: '기획, 포스터' },
   { id: 'leon', name: '레옹 타이틀 영상', say: '이름이 곧 삶이 된다', sum: '영화 <레옹>을 위해 새로 만든 타이틀 시퀀스. 글자 안으로 장면이 흐르고, 음악의 박자에 맞춰 이름이 나타난다.', did: '기획, 모션, 편집' },
   { id: 'dfoo', name: '디푸', say: '큰 발자국으로 미래를 여는 개척자', sum: '빅풋에서 태어난 전공 캐릭터 제안. 몸은 최대한 단순하게, 발은 최대한 크게 그렸다. 한 걸음이 길이 되도록.', did: '캐릭터, 굿즈 디자인' },
-  { id: 'blender', name: '2000년대 미니룸', say: '그 시절 소녀의 방을 통째로 옮기다', sum: '침대와 컴퓨터부터 잡지, 게임기, 스티커까지 하나하나 모델링한 3D 방. 벽지와 바닥에 질감을 입혀 그때의 공기를 되살렸다.', did: '모델링, 질감, 조명' },
+  { id: 'blender', name: '2009년 언니의 방', say: '언니 방에서 게임하며 놀던 날', sum: '컴퓨터로 옷 갈아입히기 게임을 하고, 숨겨 둔 닌텐도를 찾아내던 하루. 어릴 때 놀던 언니 방을 3D로 되살렸다.', did: '모델링, 질감, 조명' },
   { id: 'pnr', name: 'POINT OF NO RETURN', say: '전쟁이 끝난 뒤에도 돌아오지 못한 사람', sum: '총을 쏘는 재미 대신 전쟁 뒤의 공허를 걷는 3D 게임. 집으로 가는 길을 익숙하면서도 낯선 꿈처럼 만들었다.', did: '이야기, 맵, 프로그래밍' },
   { id: 'webbook', name: '연우의 대모험', say: '언제 어디서든 펼치는 작은 동화책', sum: '직접 쓰고 그린 동화를 웹에서 읽을 수 있게 만들었다. 책장을 넘기고, 낭독을 듣고, 크리스마스에는 특별한 쪽이 열린다.', did: '글, 그림, 웹사이트' },
   { id: 'cheonsang', name: '천상재판', say: '지옥이 가득 차 하늘에서 재판을 연다', sum: '불교의 지옥 이야기를 새로 쓴 웹툰. 학교폭력 가해자였던 아이가 다섯 대왕 앞에 선다.', jobs: [['주인공과 변호사', 1], ['다섯 대왕', 1], ['세계관 그림', 1], ['웹툰 한 컷', 1]] },
@@ -32,6 +54,14 @@ const ENTRIES = [
   { id: 'winter', name: '겨울등의 비밀', say: '내 불빛을 나누어 주는 아이', sum: '끝없이 눈이 내리는 마을의 동화책과, 수익을 아이들에게 기부하는 동화 브랜드를 함께 기획했다. 삽화는 Gemini로 만들고 그림체를 맞춰 다듬었다.', jobs: [['표지와 삽화', 1], ['책 편집과 로고', 1], ['발표 자료', 1], ['동화 글, 영상, 굿즈', 0]] },
   { id: 'supporters', name: '박물관 서포터즈', say: '예술과 사람을 잇는 주황색 선', sum: '한림대학교 박물관에서 일하며 만든 전시 포스터와 홍보물. 주황색 선 하나가 작품과 작품 사이를 지나간다.', did: '포스터, 홍보물' },
   { id: 'researcher', name: '박물관 캐릭터 뮤지온', say: '유물 두 점에서 태어난 캐릭터', sum: '한림대학교 박물관 보조연구원으로 만든 캐릭터. 오리모양토기와 향로 박산로가 파란 새 가족이 되었다.', did: '캐릭터, 교육 활동지' },
+  { id: 'gyeop', name: '겹', say: '이야기가 별의 자리에 놓이다', sum: '한국의 옛 이야기와 유물을 별자리처럼 잇고, 그 가운데에 세계를 품은 천문도를 둔 전시 포스터. 지역과 세계가 한 하늘 아래 겹친다.', did: '기획, 이미지 연출, 구성' },
+  { id: 'donghae', name: '동해사경', say: '동해의 네 가지 풍경', sum: '해, 청룡, 물결, 붉은 매화. 동해시의 상징 네 가지를 민화처럼 네 단으로 쌓은 장서표.', did: '기획, 이미지 연출, 글자' },
+  { id: 'practice3d', name: '3D 수업 실습', say: '곰부터 도자기, 욕실까지', sum: '수업 시간에 하나씩 만들어 본 3D 모음. 캐릭터와 소품을 만들고, 그림을 입히고, 조명을 놓는 법을 익혔다.', did: '모델링, 질감, 조명' },
+  { id: 'shepherd', name: '양치기 소년', say: '어른이 되어 다시 읽는 거짓말', sum: '옛 우화를 어른을 위한 이야기로 다시 풀어낸 동화책. 가상의 출판사 마녀책방의 로고와 표지, 내지까지 한 권으로 꾸몄다.', did: '표지, 내지, 로고, 목업' },
+  { id: 'chicken', name: 'Chicken on the Road', say: '닭은 왜 길을 건넜을까', sum: '도로를 건너는 닭과 달려오는 트럭, 그다음 장면을 이어 그린 단편 만화.', did: '이야기, 그림' },
+  { id: 'taengniji', name: '한림 택리지', say: '그림으로 걷는 한림대학교', sum: '한림대학교 곳곳의 장소와 이야기를 한 장에 담은 캠퍼스 그림.', jobs: [['그림 채색', 1], ['자료 조사', 1], ['선화', 0]] },
+  { id: 'xmas', name: '소소한 크리스마스', say: '동상이 말을 걸어온 크리스마스', sum: '학교 동상이 움직인다는 괴담에서 시작한 크리스마스 이야기의 포스터.', jobs: [['포스터 그림', 1], ['제목 글자', 1]] },
+  { id: 'chuncheon', name: '마음을 모아, 춘천', say: '회색 도시에 기억으로 색을 칠하다', sum: '색을 잃어 가는 춘천에 시민들의 행복한 기억을 돌려주는 공공미술 기획. 발표 자료 전체를 디자인했다.', jobs: [['발표 자료 디자인', 1], ['캐릭터와 발표', 0]] },
 ].filter(f => PROJECTS[f.id]);
 /* 목업: 원본 바로 다음 그림으로 나옴. 만드는 법은 _draft/mock/mock.py (실제 파일은 images/*.webp) */
 const MOCK = {
@@ -53,7 +83,7 @@ const shots = id => {
   if (!p.hero && !p.heroes && !p.video && ITEM[id] && ITEM[id].thumb) a.unshift(ITEM[id].thumb);
   return [...new Set(a)];
 };
-const MAIN = { seocheon: 'a7652d_9430dbc254204d90a2b1134870096aa2~mv2.png', olympos: 'a7652d_dc4504ffe1574174897ac6df33cd01f1~mv2.png', dfoo: 'dfoo-character.png', chardesign: 'cd-yuzume-sheet.png', dripbag: 'drip-1.png', researcher: 'museon-duck.png', tagger: 'a7652d_e177e3d76ace4976a0700395c0eb5792~mv2.png' };
+const MAIN = { seocheon: 'a7652d_9430dbc254204d90a2b1134870096aa2~mv2.png', olympos: 'a7652d_dc4504ffe1574174897ac6df33cd01f1~mv2.png', dripbag: 'drip-1.png', researcher: 'museon-duck.png', tagger: 'a7652d_e177e3d76ace4976a0700395c0eb5792~mv2.png' };
 const mainOf = id => MAIN[id] || shots(id)[0] || ITEM[id].thumb;
 const HEAD = { Role: '맡은 일', Meaning: '뜻', 'Design Concept': '디자인 의도', Contribution: '기여한 점', Project: '작업', Target: '읽을 사람', Story: '이야기', Characters: '인물', 'Site Structure': '사이트 구성', 'Package Design': '패키지 디자인', Postcards: '엽서', Logline: '한 줄 줄거리', Narrative: '서사', 'Character Design': '캐릭터 디자인', 'Graphic Design': '그래픽 디자인', Typeface: '서체', Storytelling: '이야기', 'Design Intent': '디자인 의도', 'How to Play': '노는 법', 'Key Features': '특징', World: '세계관', Webtoon: '웹툰', Synopsis: '줄거리', 'Story Structure': '이야기 구조', Storyboard: '스토리보드', Poster: '포스터', Brand: '브랜드', Concept: '콘셉트', 'Brand Book': '브랜드 책', Process: '과정', Lighting: '조명', Game: '게임', 'Logo &amp; Symbol': '로고와 심볼', 'Five Trials': '다섯 번의 재판', 'Character Goods': '굿즈', Distribution: '배포', 'Story Pages': '동화 장면', 'AI Production Process': 'AI 제작 과정', 'Production &amp; Marketing': '제작과 홍보', Exercises: '연습 작업', 'Death Message': '죽음의 문구', 'Visual Narrative': '화면 속 이야기', 'Card Deck Design': '카드 디자인' };
 const clean = s => esc(s.replace(/^[※\s]*[\[<]\s*/, '').replace(/\s*[\]>]\s*$/, '').replace(/\s*\]\s*:?\s*/, ' '));
@@ -111,14 +141,15 @@ async function show(i) {
   load.append(c); place(im.naturalWidth / im.naturalHeight || .707);
   fill(f);
   [i + 1, i + 2, i - 1].forEach(j => { const g = ENTRIES[(j + N) % N]; new Image().src = img(PROJECTS[g.id].video ? PROJECTS[g.id].poster : mainOf(g.id)); });
-  if (still || first) { if (old) old.remove(); return; }
+  if (still || first) { stage.classList.remove('free'); if (old) old.remove(); return; }
+  stage.classList.add('free'); // 두 손이 비는 동안은 차렷
   if (old) {
     old.inert = true; old.classList.add('gone'); old.append(cat(i, d));
     go(old, hop(0, -d * (innerWidth * .75 + old.offsetWidth), 13), 720).then(() => old.remove());
   }
   const k = cat(i + 1, d); c.classList.add('come'); c.append(k);
   await go(c, hop(d * innerWidth, 0, 14), 820, 240);
-  c.classList.remove('come'); if (me !== run) return k.remove();
+  c.classList.remove('come'); if (me !== run) return k.remove(); stage.classList.remove('free');
   await go(k, hop(0, -d * innerWidth, 12, 4).map(q => ({ ...q, transform: q.transform + ` scaleX(${k.style.getPropertyValue('--f')})` })), 700); k.remove();
 }
 
@@ -129,7 +160,7 @@ function fill(f) {
   card.innerHTML = `<h2>${esc(f.name)}</h2>
     <p class="say">${esc(f.say)}</p>
     ${a ? `<p class="won ${RIB[a.prize]}">${esc(a.title)} <b>${a.prize}</b></p>` : ''}
-    <p class="did">${y ? `<span>${/년/.test(y) ? y : y + '년'}</span>` : ''}${f.jobs ? '팀에서 맡은 일은 ' : ''}${esc(did)}</p>
+    <p class="did"><span>${[y && (/년/.test(y) ? y : y + '년'), f.jobs ? '팀 작업' : /^(supporters|researcher)$/.test(f.id) ? '' : '개인 작업'].filter(Boolean).join(', ')}</span>${f.jobs ? '맡은 일은 ' : ''}${esc(did)}</p>
     <div class="acts"><button type="button" class="main" data-read="${f.id}">작품 설명 읽기</button>${n > 1 ? `<button type="button" data-shot="${f.id}">그림 ${n}장</button>` : ''}${(p.links || []).filter(l => !/^project/.test(l[1])).slice(0, 2).map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(LINK[l] || l)}</a>`).join('')}</div>`;
   card.scrollTop = 0;
 }
@@ -171,12 +202,21 @@ function paging(d) {
   $$('[data-page]', over).forEach(b => { b.disabled = +b.dataset.page < 0 ? !page : page === n - 1; });
 }
 const plate = d => { if (plates.length < 2) return; pl = (pl + d + plates.length) % plates.length; $('.big img', over).src = img(plates[pl].s); $('.pcap', over).innerHTML = plates[pl].cap; $('.pcnt', over).textContent = `${pl + 1} / ${plates.length}`; };
-const roster = () => openOver(`<section class="roster"><button type="button" class="x">닫기</button><h2>출전 명단</h2><div class="picks"><button type="button" data-pick="all" aria-pressed="true">모두 ${N}점</button><button type="button" data-pick="won" aria-pressed="false">상 받은 작품 ${ENTRIES.filter(f => win(f.id)).length}점</button></div><ul>${ENTRIES.map(f => { const a = win(f.id), p = PROJECTS[f.id]; return `<li ${a ? 'data-won' : ''}><a href="#${f.id}" ${ENTRIES[at] === f ? 'aria-current="true"' : ''}><span class="th"><img src="${img(p.video ? p.poster : mainOf(f.id))}" alt="" loading="lazy">${a ? `<img class="r" src="${pic('rib-' + RIB[a.prize])}" alt="${a.prize}">` : ''}</span>${esc(f.name)}</a></li>`; }).join('')}</ul></section>`, '출전 명단');
+/* 명단 분야: 작품은 한 분야에만 넣음 */
+const KIND = [
+  ['디자인', ['diinye', 'dah', 'geumsaek', 'psyche', 'i-like', 'dfoo', 'chok', 'silhouette', 'sinho', 'gongmyeong', 'x-gon', 'leon-pro', 'leon', 'chardesign', 'blender']],
+  ['기획', ['mementorium', 'seocheon', 'tagger', 'olympos', 'sunground', 'reader', 'winter', 'dripbag', 'cheonsang', 'chungo', 'pnr', 'webbook']],
+  ['실무', ['researcher', 'supporters']],
+  ['그 외', ['gyeop', 'donghae', 'practice3d', 'shepherd', 'chicken', 'taengniji', 'xmas', 'chuncheon']],
+].map(([n, ids]) => [n, ids.map(id => ENTRIES[IDX[id]]).filter(Boolean)]);
+const entry = f => { const a = win(f.id), p = PROJECTS[f.id]; return `<li><a href="#${f.id}" ${location.hash && ENTRIES[at] === f ? 'aria-current="true"' : ''}><span class="th"><img src="${img(p.video ? p.poster : mainOf(f.id))}" alt="" loading="lazy">${a ? `<img class="r" src="${pic('rib-' + RIB[a.prize])}" alt="${a.prize}">` : ''}</span>${esc(f.name)}</a></li>`; };
+const listOf = k => k === 'won' ? ENTRIES.filter(f => win(f.id)).map(entry).join('') : k === 'all' ? KIND.map(([n, fs]) => `<li class="hd">${n}</li>` + fs.map(entry).join('')).join('') : KIND[k][1].map(entry).join('');
+const roster = () => openOver(`<section class="roster"><div class="bar"><h2>출전 명단</h2><button type="button" class="x">닫기</button></div><div class="picks">${[['won', '상 받은 작품', ENTRIES.filter(f => win(f.id)).length], ...KIND.map(([n, fs], i) => [i, n, fs.length]), ['all', '모두', N]].map(([k, n, c]) => `<button type="button" data-pick="${k}" aria-pressed="${k === 'won'}">${n} ${c}점</button>`).join('')}</div><ul>${listOf('won')}</ul></section>`, '출전 명단');
 
 /* ---------- 조작 ---------- */
 const route = () => show(IDX[decodeURIComponent(location.hash.slice(1))] ?? 0);
 const move = d => { history.replaceState(null, '', '#' + ENTRIES[(at + d + N) % N].id); route(); };
-addEventListener('hashchange', () => { closeOver(); route(); });
+addEventListener('hashchange', () => { closeOver(); route(); if (!location.hash) roster(); });
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let b;
   if ((b = q('[data-go]'))) move(+b.dataset.go);
@@ -187,7 +227,7 @@ document.addEventListener('click', e => {
   else if ((b = q('[data-plate]'))) plate(+b.dataset.plate);
   else if (q('.big')) viewer(plates.map(x => x.s), ENTRIES[at].name, pl);
   else if (q('#list')) roster();
-  else if ((b = q('[data-pick]'))) { $$('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('.roster li').forEach(l => { l.hidden = b.dataset.pick === 'won' && !('won' in l.dataset); }); }
+  else if ((b = q('[data-pick]'))) { $$('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.roster ul').innerHTML = listOf(b.dataset.pick); }
   else if (q('.x') || (!over.hidden && (e.target === over || e.target.classList.contains('view') || q('.roster a[aria-current]')))) closeOver();
 });
 addEventListener('keydown', e => {
@@ -216,6 +256,6 @@ addEventListener('resize', () => { place(); paging(0); });
 let mx = .5; addEventListener('pointermove', e => { mx = e.clientX / innerWidth; });
 face.onclick = () => { if ($('.moo')) return; const s = document.createElement('span'); s.className = 'moo'; s.textContent = ['음메', '잘 키웠지? 음메', '음메에'][Math.random() * 3 | 0]; stage.append(s); setTimeout(() => s.remove(), 1500); };
 if (!still) { let n = 0; setInterval(() => { n++; face.style.setProperty('--a', (Math.max(-1, Math.min(1, (mx - .36) * 1.7)) * 6 + Math.sin(n * .3) * 1.5).toFixed(1) + 'deg'); }, 160); }
-place(); show(IDX[decodeURIComponent(location.hash.slice(1))] ?? 0);
+place(); route(); if (!location.hash) roster(); // '작품 구경'으로 들어오면 출전 명단부터
 const doors = $('#doors');
 if (still) doors.remove(); else { const di = new Image(); di.src = pic('doors'); Promise.race([Promise.all([ready(di), ready($('#bg'))]), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => { doors.classList.add('open'); setTimeout(() => doors.remove(), 1500); }, 350)); }

@@ -20,10 +20,11 @@ header a:focus-visible, header button:focus-visible, nav button:focus-visible, .
 
 /* 주인과 작품 */
 #stage { position: absolute; inset: 0; }
-#body, #face { position: absolute; left: var(--cx); transform: translateX(-50%); }
-#body { top: calc(var(--top) + var(--s) * .185); height: calc(var(--s) * .785); filter: drop-shadow(3px 7px 6px rgba(20, 8, 2, .55)); }
+#body, #stand, #face { position: absolute; left: var(--cx); transform: translateX(-50%); }
+#body, #stand { top: calc(var(--top) + var(--s) * .185); height: calc(var(--s) * .785); filter: drop-shadow(3px 7px 6px rgba(20, 8, 2, .55)); }
 #face { z-index: 1; padding: 0; background: none; top: calc(var(--top) + var(--s) * .035); height: calc(var(--s) * .217); transform: translateX(-50%) rotate(var(--a, 0deg)); transform-origin: 50% 90%; filter: drop-shadow(2px 4px 2px rgba(20, 8, 2, .5)); }
 #face img { height: 100%; display: block; }
+#stage:not(.free) #stand, #stage.free #body { visibility: hidden; }
 #load { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .work { position: absolute; }
 .work .art { pointer-events: auto; position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; background: var(--paper); box-shadow: 0 0 0 calc(var(--s) * .009) var(--paper), 5px 12px 22px rgba(20, 8, 2, .6); cursor: zoom-in; }
@@ -81,7 +82,11 @@ nav button:last-child { background: var(--yellow); }
 .flow p { margin-top: 7px; line-height: 1.62; orphans: 2; widows: 2; }
 .flow .pt { break-inside: avoid; } .flow .pt b { display: block; break-after: avoid; }
 .pages { justify-content: flex-end; }
-.roster { width: min(1280px, 95vw); margin: 34px auto; padding: 34px clamp(18px, 3vw, 44px) 46px; background: var(--paper); }
+.roster { width: min(1280px, 95vw); margin: 34px auto; padding: 0 clamp(18px, 3vw, 44px) 46px; background: var(--paper); }
+/* 닫기는 제목 줄과 함께 위에 붙어 있어서 작품을 가리지 않음 */
+.bar { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; align-items: center; margin: 0 calc(clamp(18px, 3vw, 44px) * -1); padding: 20px clamp(18px, 3vw, 44px) 12px; background: var(--paper); }
+.bar .x { position: static; }
+.roster .hd { grid-column: 1 / -1; padding-top: 12px; border-top: 3px solid var(--ink); font: 400 28px/1.2 "Do Hyeon"; color: var(--red); }
 .picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 26px; }
 .picks button { padding: 8px 15px 6px; font: 20px "Do Hyeon"; background: #f1e3bf; }
 .picks [aria-pressed=true] { background: var(--ink); color: var(--paper); }
@@ -92,6 +97,8 @@ nav button:last-child { background: var(--yellow); }
 .th .r { position: absolute; right: 2px; bottom: -8px; height: 82px; box-shadow: none; }
 .roster a:hover, .roster a[aria-current] { color: var(--red); }
 .roster a:hover .th img:first-child { transform: rotate(-2deg) scale(1.04); }
+
+.pcnt { min-width: 3.6em; text-align: center; }
 
 /* 헛간 문 */
 #doors { position: fixed; inset: 0; z-index: 90; perspective: 1500px; pointer-events: none; }
@@ -119,7 +126,7 @@ nav button:last-child { background: var(--yellow); }
   .acts > * { font-size: 17px; padding: 8px 10px 5px; }
   nav { left: 12px; right: 12px; bottom: 11px; }
   nav button { font-size: 20px; padding: 11px 15px 8px; }
-  .report { display: block; height: auto; margin: 62px auto 24px; } .plate { padding: 16px; } .big { flex: none; } .big img { height: auto; max-height: 62svh; } .words { padding: 22px 20px 30px; } .flow { columns: auto; overflow: visible; }
+  .report { display: block; height: auto; margin: 24px auto; } .report .x { position: sticky; top: 0; display: block; width: 100%; padding: 13px 0 9px; } .plate { padding: 16px; } .big { flex: none; } #over { overflow-anchor: none; } .plate .turn { order: -1; margin: 0 0 14px; } /* 사진 높이가 달라도 넘기는 버튼은 제자리 */ .big img { height: auto; max-height: 62svh; } .words { padding: 22px 20px 30px; } .flow { columns: auto; overflow: visible; }
   .roster ul { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 22px 12px; }
   .th { height: 130px; } .th .r { height: 58px; } .roster a { font-size: 17px; }
 }

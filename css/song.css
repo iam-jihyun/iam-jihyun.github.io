@@ -19,3 +19,9 @@
   #song.room { right: 12px; top: 58px; width: 52px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { #song *, #song.on svg { animation: none !important; } }
+
+/* 농장 마우스: 평소엔 치즈 고양이, 누를 수 있는 곳에선 앞발 (네 페이지가 다 이 파일을 부름) */
+@media (hover: hover) and (pointer: fine) {
+  html, body { cursor: url(../images/farm/cur-cat.png) 4 6, auto; cursor: image-set(url(../images/farm/cur-cat.png) 1x, url(../images/farm/cur-cat@2x.png) 2x) 4 6, auto; }
+  html body :is(a[href], button:not(:disabled), label, #tabs a), html body :is(a[href], button:not(:disabled)) * { cursor: url(../images/farm/cur-paw.png) 8 4, pointer; cursor: image-set(url(../images/farm/cur-paw.png) 1x, url(../images/farm/cur-paw@2x.png) 2x) 8 4, pointer; }
+}
