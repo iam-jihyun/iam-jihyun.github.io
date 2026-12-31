@@ -24,6 +24,32 @@ PROJECTS.blender.body = [
   ['sub', 'Tools'], ['p', 'Blender']];
 PROJECTS.practice3d = { cat: 'design', title: '3D 수업 실습', headline: PROJECTS.blender.headline, hero: 'm3d-bear.png', body: [
   ['img', 'm3d-vase.png'], ['cap', '그리스 도자기, 그림을 입체에 입히기'], ['img', 'm3d-sink.png'], ['cap', '주방'], ['img', 'm3d-night.png'], ['cap', '욕실, 밤 조명'], ['img', 'm3d-table.png'], ['cap', '책상과 가구'], ['sub', 'Tools'], ['p', 'Blender']] };
+/* 맡은 일과 기여한 점은 같은 말이라 하나로 합침. 영어 직함은 뺌 (옛 사이트 글은 그대로) */
+const ROLE = {
+  silhouette: [['기획', '다비드상과 도서관을 하나로 묶어, 책더미 위에 선 다비드를 떠올렸다.'], ['그림', '포토샵 브러시로 목판화처럼 거친 선과 강한 명암을 직접 그렸다.'], ['글자', '판화 느낌의 영문 글자를 조각낸 뒤 한글로 다시 짜 맞췄다.']],
+  sinho: [['3D 우주', '시네마 4D로 행성들이 떠다니는 우주를 만들었다.'], ['모스부호', '한글 ‘연결’을 모스부호로 바꿔 포스터 아래에 점과 선으로 넣었다.']],
+  gongmyeong: [['그래픽', '가운데에서 퍼져 나가는 물결을 그렸다. 3D 프로그램 없이 일러스트레이터만으로 입체감을 냈다.'], ['반짝임', '물결 끝마다 반짝이는 빛을 만들어 넣었다.'], ['글자', '굵고 검은 글자를 물결의 흐름에 맞춰 놓았다.']],
+  seocheon: [['로고와 꽃 심볼', '은방울꽃과 아마릴리스 같은 게임 속 꽃을 단순한 심볼로 만들었다. 게임 화면과 굿즈에도 쓸 수 있다.'], ['타이틀 글자', '심볼의 곡선과 글자의 날카로운 획을 이어, 꽃밭의 생명력과 비극을 함께 담았다.'], ['책 목업', '로고와 글자가 실제 책에 들어간 모습을 만들었다.']],
+  tagger: [['카드 디자인', '캐릭터 카드와 아이템 카드 5종을 만들었다. 거칠고 어두운 바탕에 화려한 틀을 둘러 저택의 분위기를 맞췄다.'], ['아이템 그림', '도끼와 검정 젤리 같은 물건은 반짝이게 표현해 어둠 속에서도 먼저 보이게 했다.'], ['글자', '으스스한 분위기에 맞는 글자를 만들어 배치했다.']],
+  'x-gon': [['기획', 'DMX의 노래에 맞춰 분위기와 색을 정했다.'], ['글자', '날카로운 획의 그래피티 글자를 직접 만들고, 추임새 ‘GRRR’를 둥글게 둘렀다.'], ['포스터', '가운데 해골과 네온 색을 맞붙이고, 거친 무늬를 겹쳐 거리의 벽처럼 만들었다.']],
+  'leon-pro': [['기획', '영화의 이야기를 인물의 실루엣 안에 시간 순서대로 담았다. 선글라스와 총구에는 인물 관계와 복선을 숨겼다.'], ['합성', '포토샵으로 여러 장면을 실루엣 안에 자연스럽게 겹쳤다.'], ['색과 질감', '강한 빨강과 노이즈로 1990년대 필름 영화의 느낌을 냈다.']],
+  leon: [['기획', '영화의 감정을 따라 처음부터 끝까지 장면의 순서를 짰다.'], ['타이틀과 편집', '글자 안에 영상이 비치는 타이틀을 만들고, 음악의 박자에 맞춰 나오게 했다.'], ['소리', '목소리와 배경음악을 섞고, 다음 장면의 소리가 먼저 들리게 했다.']],
+  olympos: [['캐릭터 디자인', '주인공 프뤽사를 디자인했다. 흰 머리와 붉은 눈, 서리 낀 로브로 겨울과 동심을 함께 담았다.'], ['전신 그림', '성격이 드러나는 표정과 자세로 대표 그림을 그렸다.'], ['소품 그림', '얼린 낙상홍 열매, 눈토끼, 낙상홍 브로치를 그렸다.']],
+};
+const ROLE_KO = { 'Brand Planning': '브랜드 기획', 'Logo & Symbol': '로고와 심볼', 'Brand Book & Guide': '브랜드북과 가이드', 'Poster & Web': '포스터와 웹', 'Character Analysis': '캐릭터 분석', 'Type Design': '서체 디자인', 'Poster Design': '포스터', 'Web Publishing': '웹사이트', Planning: '기획', 'Game Development': '게임 개발', 'Pixel Art': '픽셀 그림', 'Poster & Website': '포스터와 웹사이트', Presentation: '발표 자료', 'Narrative & Level Design': '이야기와 맵', 'Gameplay Programming': '프로그래밍', 'Asset Integration': '에셋 구성', 'Story & Illustration': '글과 그림', Narration: '낭독 음성', 'Character Design': '캐릭터 디자인', 'World Illustration': '세계관 그림', Webtoon: '웹툰', 'Postcard Illustration': '엽서 그림', 'Poster Figure': '포스터 속 인물', 'Mascot Illustration': '마스코트 그림', 'Planning & Presentation': '기획과 발표', 'Logo Design': '로고', 'Character & Comic': '캐릭터와 만화', 'Character Illustration': '캐릭터 그림', Storyboard: '스토리보드', Poster: '포스터', 'Book Illustration': '동화책 삽화', 'Book & Brand Design': '책과 브랜드 디자인' };
+Object.entries(PROJECTS).forEach(([id, p]) => {
+  const out = []; let on = '';
+  (p.body || []).forEach(([t, ...v]) => {
+    if (t === 'sub' || t === 'h') {
+      on = /^\[ Role \]$/.test(v[0]) ? 'role' : ROLE[id] && /^\[ Contribution \]$/.test(v[0]) ? 'skip' : '';
+      if (on === 'role' && ROLE[id]) { out.push([t, ...v], ...ROLE[id].map(([a, b]) => ['p', `• [ ${a} ] : ${b}`])); on = 'skip'; return; }
+      if (on === 'skip') return;
+    } else if (t === 'p' && on === 'skip') return;
+    else if (t === 'p' && on === 'role') { if (!v[0].startsWith('•')) return; v[0] = v[0].replace(/^• \[ (.+?) \]/, (m, k) => `• [ ${ROLE_KO[k] || k} ]`); }
+    out.push([t, ...v]);
+  });
+  if (p.body) p.body = out.filter(([t, v], i) => !(v === '[ Role ]' && (out[i + 1] || [])[0] !== 'p'));
+});
 const ENTRIES = [
   { id: 'diinye', name: '디인예', say: '먼저 와 있던 곳, 먼저 가 있을 곳', sum: '디지털인문예술전공의 브랜드. 학생과 교수님을 인터뷰해 찾은 말은 "먼저"였다. 그 말을 굵은 글자와 한 발 앞선 파란 점 하나로 줄였다.', did: '브랜드 기획, 로고, 책, 웹' },
   { id: 'dah', name: '흐르는 경계', say: '디지털과 인문의 교차점, 그 유동적인 사유', sum: '흘러내리는 금속 인물로 디자인, 인문학, 예술의 경계가 녹아 섞이는 순간을 그린 전시 포스터. 어둠 속에서 붉은 금속이 정면을 응시한다.', did: '기획, 이미지, 글자' },
