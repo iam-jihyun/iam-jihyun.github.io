@@ -60,6 +60,12 @@ Object.values(PROJECTS).forEach(p => (p.body || []).forEach(b => {
 }));
 /* 서체 사이트 화면 */
 { const b = PROJECTS.psyche.body, i = b.findIndex(x => x[0] === 'sub' && /Distribution/.test(x[1])); b.splice(i, 0, ['slides', ['psyche-site-1.png', 'psyche-site-2.png', 'psyche-site-3.png'].map(n => EN ? n.replace('.png', '-en.png') : n)], ['cap', '서체를 소개하고 나눠 주는 웹사이트']); }
+/* 만든 사이트의 화면: 쓴 도구 바로 앞에 넣음 */
+[['diinye', ['site-diinye-1.png', 'site-diinye-2.png', 'site-diinye-3.png'], '직접 만든 브랜드 웹사이트. 점을 누르면 이야기가 열린다'],
+ ['seocheon', ['site-seocheon-1.png', 'site-seocheon-2.png'], '로고와 타이틀이 쓰인 팀의 게임 사이트'],
+ ['sunground', ['site-sunground-1.png', 'site-sunground-2.png'], '팀원이 만든 브랜드 사이트. 직접 그린 네컷만화가 들어갔다']].forEach(([id, a, cap]) => {
+  const b = PROJECTS[id].body, i = b.findIndex(x => x[0] === 'sub' && /Tools/.test(x[1])); b.splice(i < 0 ? b.length : i, 0, ['slides', a], ['cap', cap]);
+});
 const ENTRIES = [
   { id: 'diinye', name: '디인예', say: '먼저 와 있던 곳, 먼저 가 있을 곳', sum: '디지털인문예술전공의 브랜드. 학생과 교수님을 인터뷰해 찾은 말은 "먼저"였다. 그 말을 굵은 글자와 한 발 앞선 파란 점 하나로 줄였다.', did: '브랜드 기획, 로고, 책, 웹' },
   { id: 'dah', name: '흐르는 경계', say: '디지털과 인문의 교차점, 그 유동적인 사유', sum: '흘러내리는 금속 인물로 디자인, 인문학, 예술의 경계가 녹아 섞이는 순간을 그린 전시 포스터. 어둠 속에서 붉은 금속이 정면을 응시한다.', did: '기획, 이미지, 글자' },
