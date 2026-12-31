@@ -7,7 +7,7 @@
   b.innerHTML = `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M30 26 84 4" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/><path d="M30 26 84 4" stroke="#2a211a" stroke-width="3.5" stroke-linecap="round"/><path d="M5 23 113 19 116 87 8 90Z" fill="#fffaf0"/><path d="M11 29 107 25.500 110 81.500 14 84Z" fill="#d62d26"/><circle cx="40" cy="56" r="20" fill="#2a211a"/><g class="cone"><circle cx="40" cy="56" r="14.500" fill="none" stroke="#f6ebcc" stroke-width="2.500"/><circle cx="40" cy="56" r="7" fill="#fabc1e"/></g><path d="M68 36 102 35 102.500 50 68.500 51Z" fill="#f6ebcc"/><path class="pin" d="M78 37 78.500 50" stroke="#d62d26" stroke-width="3"/><circle cx="76" cy="67" r="6.500" fill="#fabc1e"/><circle cx="96" cy="66" r="6.500" fill="#fabc1e"/></svg><span></span>`;
   if (gap) gap.removeAttribute('aria-hidden'); (gap || document.body).append(b); if (!gap) b.className = 'room';
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ on, t: a.currentTime })); } catch (e) {} };
-  const paint = () => { b.classList.toggle('on', on); b.lastChild.textContent = on ? '노래 끄기' : '노래 켜기'; };
+  const paint = () => { b.classList.toggle('on', on); b.lastChild.textContent = document.documentElement.lang === 'en' ? (on ? 'Music off' : 'Music on') : on ? '노래 끄기' : '노래 켜기'; };
   const start = () => a.play();
   b.onclick = e => { e.stopPropagation(); on = !on; paint(); if (on) start().catch(() => { on = false; paint(); }); else a.pause(); save(); };
   let old = {}; try { old = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) {}

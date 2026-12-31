@@ -100,3 +100,16 @@ input:focus, textarea:focus { outline: 0; background-color: #fdeeb9; }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 720px) { form.send { padding: 16px 30px; margin-top: 4px; } form h1 { font-size: 27px; } label { margin-top: 7px; line-height: 1.35; } input { padding: 3px 2px; } .foot { margin-top: 8px; } .foot button { font-size: 22px; padding: 9px 16px 6px; } textarea { height: 102px; } .letter { min-height: 560px; } .ways { bottom: 10px; } }
 @media (prefers-reduced-motion: reduce) { #card, #card.turned { transition: none; } #box.hop { animation: none; } }
+
+/* 영어판 신분증: 글이 길어서 조금 작게 */
+:lang(en) .name { font-size: 5em; white-space: nowrap; } :lang(en) .sign { font-size: 3.5em; }
+:lang(en) .job { font-size: 1.42em; white-space: nowrap; } :lang(en) .txt { font-size: 1.2em; }
+:lang(en) .seal .r { font-size: 20px; } :lang(en) .seal .m { font-size: 30px; }
+:lang(en) #wins b { font-size: 1.4em; } :lang(en) #wins span { font-size: .95em; } :lang(en) #wins strong { font-size: .92em; white-space: nowrap; }
+:lang(en) .tag { font-size: 1.12em; }
+@media (min-aspect-ratio: 1/1) { :lang(en) #wins { margin-top: .4em; gap: .2em 1.6em; } :lang(en) .more { grid-template-columns: repeat(3, max-content); gap: 2.2em; } :lang(en) .more dd { font-size: .98em; } }
+@media (max-aspect-ratio: 1/1) {
+  :lang(en) .name { font-size: 3.1em; } :lang(en) .sign { font-size: 2.35em; } :lang(en) .job { font-size: 1.05em; } :lang(en) .txt { font-size: .98em; }
+  :lang(en) .tag { font-size: .9em; } :lang(en) #wins b { font-size: 1.15em; } :lang(en) #wins strong { font-size: .82em; } :lang(en) #wins span { font-size: .92em; }
+  :lang(en) .more div { grid-template-columns: 6.6em 1fr; } :lang(en) .more dt { font-size: 1.05em; } :lang(en) .more dd { font-size: .92em; }
+}

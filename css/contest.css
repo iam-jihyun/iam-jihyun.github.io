@@ -131,3 +131,10 @@ nav button:last-child { background: var(--yellow); }
   .th { height: 130px; } .th .r { height: 58px; } .roster a { font-size: 17px; }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 640px) { #card { padding: 20px 24px; max-height: calc(100% - 160px); } nav { bottom: 14px; } .acts { margin-top: 12px; } }
+
+/* 영어판: 글이 길어서 좁은 화면에서만 조금 작게 */
+@media (max-aspect-ratio: 1/1) {
+  :lang(en) header h1 { font-size: 19px; white-space: nowrap; } :lang(en) header a, :lang(en) header button { font-size: 15px; white-space: nowrap; }
+  :lang(en) #card { font-size: 14.5px; line-height: 1.45; } :lang(en) #card h2 { font-size: 24px; } :lang(en) #card .say { font-size: 16px; line-height: 1.25; margin-top: 3px; } :lang(en) #card .won { font-size: 13px; line-height: 1.3; margin-top: 5px; }
+  :lang(en) #card .did { margin-top: 5px; line-height: 1.3; } :lang(en) #card .acts { margin-top: 7px; } :lang(en) #card .acts > * { font-size: 15.5px; padding: 7px 9px 4px; }
+}

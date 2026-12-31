@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm mailbox | MW Farm</title>
+<meta name="description" content="Send a letter to Lee Jihyun, graphic designer.">
+<link rel="canonical" href="https://iam-jihyun.github.io/letter-en.html">
+<link rel="alternate" hreflang="ko" href="https://iam-jihyun.github.io/letter.html">
+<link rel="alternate" hreflang="en" href="https://iam-jihyun.github.io/letter-en.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MW Farm">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://iam-jihyun.github.io/letter-en.html">
+<meta property="og:title" content="Farm mailbox | MW Farm">
+<meta property="og:description" content="Send a letter to Lee Jihyun, graphic designer.">
+<meta property="og:image" content="https://iam-jihyun.github.io/images/og-farm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MW Farm flyer with a cow-headed farm owner, cats and cows">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/farm/owner-head.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="css/rooms.css?v=14">
+<link rel="stylesheet" href="css/song.css?v=4">
+</head>
+<body class="letter">
+<div class="sky" aria-hidden="true"></div>
+<div class="hill" aria-hidden="true"></div><div class="field" aria-hidden="true"></div>
+<img class="cow" src="images/farm/cow-graze.webp?3" alt="">
+<header><a href="en.html">Back to the farm</a><a class="go" href="contest-en.html">See the work</a></header>
+<a class="lang" href="letter.html" lang="ko">한국어</a>
+<main>
+  <div id="box" aria-hidden="true"><img class="open" src="images/farm/mail-open.webp" alt=""><img class="shut" src="images/farm/mail-shut.webp" alt=""></div>
+  <form class="send" novalidate>
+    <h1>Write to the farm owner</h1>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label class="msg">Message<textarea name="message" rows="5"></textarea></label>
+    <div class="foot"><button type="submit">Put it in the mailbox</button><p class="form-note" role="status"></p></div>
+  </form>
+  <div id="done" hidden tabindex="-1"><h2>The cat took it</h2><p>Your letter is on its way to the farm owner.</p><button type="button" id="again">Write another</button></div>
+</main>
+<div class="front" aria-hidden="true"></div>
+<p class="ways"><a id="mail"></a></p>
+<img id="env" src="images/farm/envelope.webp" alt="" hidden>
+<img id="cat" src="images/farm/cat-mail.webp?2" alt="" hidden>
+<script src="js/data.js?v=202612312100"></script>
+<script src="js/rooms.js?v=6"></script>
+<script src="js/song.js?v=3"></script>
+</body>
+</html>

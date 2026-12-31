@@ -25,3 +25,10 @@
   html, body { cursor: url(../images/farm/cur-cat.png) 4 6, auto; cursor: image-set(url(../images/farm/cur-cat.png) 1x, url(../images/farm/cur-cat@2x.png) 2x) 4 6, auto; }
   html body :is(a[href], button:not(:disabled), label, #tabs a), html body :is(a[href], button:not(:disabled)) * { cursor: url(../images/farm/cur-paw.png) 8 4, pointer; cursor: image-set(url(../images/farm/cur-paw.png) 1x, url(../images/farm/cur-paw@2x.png) 2x) 8 4, pointer; }
 }
+
+/* 한국어와 영어 오가기 */
+.lang { position: absolute; z-index: 21; left: 26px; top: 76px; padding: 8px 13px 5px; font: 19px/1.15 "Do Hyeon", "Malgun Gothic", sans-serif; background: #fffaf0; color: #2a211a; text-decoration: none; transform: rotate(-1.4deg); clip-path: polygon(0 5%, 45% 0, 100% 6%, 98% 95%, 50% 100%, 1% 94%); }
+.lang:hover { background: #2a211a; color: #fffaf0; }
+.lang:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px #1f4c9c; }
+#sheet .lang { z-index: 65; left: auto; right: 2.4%; top: 3%; font-size: 22px; transform: rotate(1.6deg); }
+@media (max-aspect-ratio: 1/1) { .lang { left: 12px; top: 58px; font-size: 16px; padding: 7px 10px 4px; } #sheet .lang { right: 21%; top: -1.9svh; font-size: 17px; } }

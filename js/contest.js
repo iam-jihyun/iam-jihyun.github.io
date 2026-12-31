@@ -1,5 +1,6 @@
 /* MW 팜 품평회: 젖소 주인이 작품을 한 장씩 들고 보여 줌
    글은 아래 ENTRIES에서 고치면 됨. say 한 줄 심사평, sum 설명, did 맡은 일, jobs 팀에서 맡은 일(1이면 내가 함) */
+const EN = window.EN_SITE, T = (ko, en) => EN ? en : ko; // contest-en.html은 js/en.js를 먼저 부름
 /* 옛 사이트 보관함(ARCHIVE) 다섯 점: 글과 그림은 js/data.js의 archive에서 가져옴 */
 ['shepherd', 'chicken', 'taengniji', 'xmas', 'chuncheon'].forEach((id, i) => {
   const a = CATEGORIES.archive.items[i];
@@ -114,6 +115,15 @@ const mainOf = id => MAIN[id] || shots(id)[0] || ITEM[id].thumb;
 const HEAD = { Role: '맡은 일', Meaning: '뜻', 'Design Concept': '디자인 의도', Contribution: '기여한 점', Project: '작업', Target: '읽을 사람', Story: '이야기', Characters: '인물', 'Site Structure': '사이트 구성', 'Package Design': '패키지 디자인', Postcards: '엽서', Logline: '한 줄 줄거리', Narrative: '서사', 'Character Design': '캐릭터 디자인', 'Graphic Design': '그래픽 디자인', Typeface: '서체', Storytelling: '이야기', 'Design Intent': '디자인 의도', 'How to Play': '노는 법', 'Key Features': '특징', World: '세계관', Webtoon: '웹툰', Synopsis: '줄거리', 'Story Structure': '이야기 구조', Storyboard: '스토리보드', Poster: '포스터', Brand: '브랜드', Concept: '콘셉트', 'Brand Book': '브랜드 책', Process: '과정', Lighting: '조명', Game: '게임', 'Logo &amp; Symbol': '로고와 심볼', 'Five Trials': '다섯 번의 재판', 'Character Goods': '굿즈', Distribution: '배포', 'Story Pages': '동화 장면', 'AI Production Process': 'AI 제작 과정', 'Production &amp; Marketing': '제작과 홍보', Exercises: '연습 작업', 'Death Message': '죽음의 문구', 'Visual Narrative': '화면 속 이야기', 'Card Deck Design': '카드 디자인' };
 const clean = s => esc(s.replace(/^[※\s]*[\[<]\s*/, '').replace(/\s*[\]>]\s*$/, '').replace(/\s*\]\s*:?\s*/, ' '));
 const para = s => s.split('\n').map(l => { const m = l.match(/^[•\s]*\[\s*(.+?)\s*\]\s*[|:]?\s*(.*)$/); return m ? `<p class="pt"><b>${esc(m[1])}</b>${esc(m[2])}</p>` : `<p>${esc(l.replace(/^•\s*/, ''))}</p>`; }).join('');
+if (EN) { // 글만 영어로 바꾸고 그림은 원래 순서대로 씀
+  ENTRIES.forEach(f => {
+    const e = EN.works[f.id], p = PROJECTS[f.id], q = (p.body || []).filter(b => /^(img|imgs|slides)$/.test(b[0]));
+    f.team = !!f.jobs; Object.assign(f, { name: e.name, say: e.say, sum: e.sum, did: e.did, jobs: null });
+    p.body = e.body.flatMap(([t, v, n]) => t === '~' ? q.splice(0, n || 1).flatMap(b => [b, ['cap', v]]) : [[t, v]]);
+  });
+  Object.values(MOCK).flat().forEach(m => { m[1] = EN.mock[m[0]]; });
+}
+
 
 const N = ENTRIES.length, IDX = Object.fromEntries(ENTRIES.map((f, i) => [f.id, i]));
 const pic = n => `images/farm/${n}.webp?3`;
@@ -148,18 +158,19 @@ const go = (el, frames, ms, delay = 0) => { const a = el.animate(frames, { durat
 function make(f) {
   const c = document.createElement('div'), p = PROJECTS[f.id], a = win(f.id), src = img(p.video ? p.poster : mainOf(f.id));
   c.className = 'work';
-  c.innerHTML = `<button type="button" class="art" aria-label="${esc(f.name)} ${p.video ? '영상 보기' : '크게 보기'}"><img src="${src}" alt="${esc(f.name)}" draggable="false">${p.video ? '<span class="play">영상 보기</span>' : ''}</button>
+  c.innerHTML = `<button type="button" class="art" aria-label="${esc(f.name)} ${p.video ? T('영상 보기', 'play video') : T('크게 보기', 'enlarge')}"><img src="${src}" alt="${esc(f.name)}" draggable="false">${p.video ? `<span class="play">${T('영상 보기', 'Play video')}</span>` : ''}</button>
     <img class="grip l" src="${pic('grip-l')}" alt="" draggable="false"><img class="grip r" src="${pic('grip-r')}" alt="" draggable="false">
-    ${a ? `<div class="rib" aria-hidden="true"><img src="${pic('rib-' + RIB[a.prize])}" alt="" draggable="false"><span>${a.prize.replace('최우수상', '최우수')}</span></div>` : ''}`;
-  c.querySelector('.art').onclick = () => p.video ? openOver(`<div class="view"><button type="button" class="x">닫기</button><video src="${p.video}" poster="${src}" controls autoplay playsinline></video></div>`, f.name) : viewer(shots(f.id), f.name, shots(f.id).indexOf(mainOf(f.id)));
+    ${a ? `<div class="rib" aria-hidden="true"><img src="${pic('rib-' + RIB[a.prize])}" alt="" draggable="false"><span>${EN ? EN.prize[a.prize][1] : a.prize.replace('최우수상', '최우수')}</span></div>` : ''}`;
+  c.querySelector('.art').onclick = () => p.video ? openOver(`<div class="view"><button type="button" class="x">${T('닫기', 'Close')}</button><video src="${p.video}" poster="${src}" controls autoplay playsinline></video></div>`, f.name) : viewer(shots(f.id), f.name, shots(f.id).indexOf(mainOf(f.id)));
   return c;
 }
 const ready = i => i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; });
 
 async function show(i) {
   if (i === at) return;
+  if ($('.lang')) $('.lang').hash = ENTRIES[i].id;
   const me = ++run, f = ENTRIES[i], d = at < 0 ? 1 : (i - at + N) % N <= N / 2 ? 1 : -1, first = at < 0;
-  at = i; document.title = `${f.name} | MW 팜 품평회`; $('#cnt').textContent = `${i + 1} / ${N}`;
+  at = i; document.title = `${f.name} | ${T('MW 팜 품평회', 'MW Farm Show')}`; $('#cnt').textContent = `${i + 1} / ${N}`;
   const c = make(f), im = c.querySelector('.art img');
   await ready(im); if (me !== run) return;
   stop(); [...load.children].slice(0, -1).forEach(o => o.remove());
@@ -181,13 +192,13 @@ async function show(i) {
 
 /* ---------- 심사표 ---------- */
 function fill(f) {
-  const p = PROJECTS[f.id], a = win(f.id), n = shots(f.id).length, y = yearOf(f.id).replace('-1', '년 1학기').replace('-2', '년 2학기');
+  const p = PROJECTS[f.id], a = win(f.id), n = shots(f.id).length, y = yearOf(f.id).replace('-1', T('년 1학기', ', spring semester')).replace('-2', T('년 2학기', ', fall semester'));
   const did = f.jobs ? f.jobs.filter(j => j[1]).map(j => j[0]).join(', ') : f.did;
   card.innerHTML = `<h2>${esc(f.name)}</h2>
     <p class="say">${esc(f.say)}</p>
-    ${a ? `<p class="won ${RIB[a.prize]}">${esc(a.title)} <b>${a.prize}</b></p>` : ''}
-    <p class="did"><span>${[y && (/년/.test(y) ? y : y + '년'), f.jobs ? '팀 작업' : /^(supporters|researcher)$/.test(f.id) ? '' : '개인 작업'].filter(Boolean).join(', ')}</span>${f.jobs ? '맡은 일은 ' : ''}${esc(did)}</p>
-    <div class="acts"><button type="button" class="main" data-read="${f.id}">작품 설명 읽기</button>${n > 1 ? `<button type="button" data-shot="${f.id}">그림 ${n}장</button>` : ''}${(p.links || []).filter(l => !/^project/.test(l[1])).slice(0, 2).map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(LINK[l] || l)}</a>`).join('')}</div>`;
+    ${a ? `<p class="won ${RIB[a.prize]}">${esc(EN ? EN.awards[f.id] : a.title)} <b>${EN ? EN.prize[a.prize][0] : a.prize}</b></p>` : ''}
+    <p class="did"><span>${[y && (EN || /년/.test(y) ? y : y + '년'), f.jobs || f.team ? T('팀 작업', 'team project') : /^(supporters|researcher)$/.test(f.id) ? '' : T('개인 작업', 'solo project')].filter(Boolean).join(', ')}</span>${f.jobs ? '맡은 일은 ' : f.team ? 'My part: ' : ''}${esc(did)}</p>
+    <div class="acts"><button type="button" class="main" data-read="${f.id}">${T('작품 설명 읽기', 'Read about it')}</button>${n > 1 ? `<button type="button" data-shot="${f.id}">${T(`그림 ${n}장`, `${n} images`)}</button>` : ''}${(p.links || []).filter(l => !/^project/.test(l[1])).slice(0, 2).map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(EN ? l : LINK[l] || l)}</a>`).join('')}</div>`;
   card.scrollTop = 0;
 }
 
@@ -197,7 +208,7 @@ const rest = [$('#barn')];
 function openOver(html, name) { from = document.activeElement; over.innerHTML = html; over.setAttribute('aria-label', name); over.hidden = false; over.scrollTop = 0; rest.forEach(r => r.inert = true); $('.x', over).focus(); }
 function closeOver() { if (over.hidden) return; over.hidden = true; over.innerHTML = ''; rest.forEach(r => r.inert = false); if (from && from.isConnected) from.focus(); }
 const flick = d => { if (pics.length < 2) return; pi = (pi + d + pics.length) % pics.length; $('.view img').src = img(pics[pi]); $('.view .cnt').textContent = `${pi + 1} / ${pics.length}`; };
-const viewer = (a, name, i = 0) => { pics = a; pi = Math.max(0, i); openOver(`<div class="view"><button type="button" class="x">닫기</button><img src="${img(a[pi])}" alt="${esc(name)}">${a.length > 1 ? `<div class="flick"><button type="button" data-f="-1">이전</button><span class="cnt">${pi + 1} / ${a.length}</span><button type="button" data-f="1">다음</button></div>` : ''}</div>`, name); };
+const viewer = (a, name, i = 0) => { pics = a; pi = Math.max(0, i); openOver(`<div class="view"><button type="button" class="x">${T('닫기', 'Close')}</button><img src="${img(a[pi])}" alt="${esc(name)}">${a.length > 1 ? `<div class="flick"><button type="button" data-f="-1">${T('이전', 'Previous')}</button><span class="cnt">${pi + 1} / ${a.length}</span><button type="button" data-f="1">${T('다음', 'Next')}</button></div>` : ''}</div>`, name); };
 /* 작품 설명: 넓은 화면은 가로 종이. 왼쪽 그림, 오른쪽 글은 단으로 흐르고 넘치면 옆으로 넘김 */
 let page = 0, plates = [], pl = 0;
 function report(id) {
@@ -206,7 +217,7 @@ function report(id) {
   add(p.heroes || (p.hero ? [p.hero] : [])); plates.splice(1, 0, ...(MOCK[id] || []).map(([s, cap]) => ({ s, cap }))); last = []; let head = '';
   p.body.forEach(([t, v], i) => {
     if (t === 'sub' || t === 'h') {
-      const h = /Tools/i.test(v) ? '쓴 도구' : /^\[?\s*(Team |Solo )?Project\s*\]?$/i.test(v.trim()) ? '' : HEAD[clean(v).trim()] || clean(v), nx = p.body[i + 1];
+      const h = /Tools/i.test(v) ? T('쓴 도구', 'Tools') : /^\[?\s*(Team |Solo )?Project\s*\]?$/i.test(v.trim()) ? '' : (!EN && HEAD[clean(v).trim()]) || clean(v), nx = p.body[i + 1];
       if (nx && /img|slides/.test(nx[0])) head = h; else if (h) text.push(`<h3>${h}</h3>`);
     } else if (t === 'p') { if (!/^Project\s*:/.test(v)) text.push(para(v)); }
     else if (t === 'cap') { if (last.length) last.forEach(q => { q.cap = esc(v); }); else text.push(`<p class="cp">${esc(v)}</p>`); }
@@ -214,9 +225,9 @@ function report(id) {
   });
   plates = plates.filter((q, i) => plates.findIndex(r => r.s === q.s) === i); if (!plates.length && !p.video) add([mainOf(id)]);
   pl = 0; page = 0;
-  openOver(`<article class="report"><button type="button" class="x">닫기</button>
-    <div class="plate">${p.video ? `<video src="${p.video}" poster="${img(p.poster)}" controls playsinline preload="none"></video>` : `<button type="button" class="big" aria-label="그림 크게 보기"><img src="${img(plates[0].s)}" alt="${esc(f.name)}"></button><p class="pcap">${plates[0].cap}</p>${plates.length > 1 ? `<div class="turn"><button type="button" data-plate="-1">이전 그림</button><span class="pcnt">1 / ${plates.length}</span><button type="button" data-plate="1">다음 그림</button></div>` : ''}`}</div>
-    <div class="words"><h2>${esc(f.name)}</h2><p class="lead">${esc(f.sum)}</p><div class="flow" tabindex="0">${text.join('')}</div><div class="turn pages"><button type="button" data-page="-1">앞쪽</button><span class="gcnt"></span><button type="button" data-page="1">뒤쪽</button></div></div></article>`, f.name + ' 설명');
+  openOver(`<article class="report"><button type="button" class="x">${T('닫기', 'Close')}</button>
+    <div class="plate">${p.video ? `<video src="${p.video}" poster="${img(p.poster)}" controls playsinline preload="none"></video>` : `<button type="button" class="big" aria-label="${T('그림 크게 보기', 'Enlarge image')}"><img src="${img(plates[0].s)}" alt="${esc(f.name)}"></button><p class="pcap">${plates[0].cap}</p>${plates.length > 1 ? `<div class="turn"><button type="button" data-plate="-1">${T('이전 그림', 'Previous')}</button><span class="pcnt">1 / ${plates.length}</span><button type="button" data-plate="1">${T('다음 그림', 'Next')}</button></div>` : ''}`}</div>
+    <div class="words"><h2>${esc(f.name)}</h2><p class="lead">${esc(f.sum)}</p><div class="flow" tabindex="0">${text.join('')}</div><div class="turn pages"><button type="button" data-page="-1">${T('앞쪽', 'Back')}</button><span class="gcnt"></span><button type="button" data-page="1">${T('뒤쪽', 'More')}</button></div></div></article>`, f.name + T(' 설명', ', details'));
   paging(0); if (document.fonts) document.fonts.ready.then(() => paging(0));
 }
 const pageW = w => w.clientWidth + parseFloat(getComputedStyle(w).columnGap || 0);
@@ -230,14 +241,14 @@ function paging(d) {
 const plate = d => { if (plates.length < 2) return; pl = (pl + d + plates.length) % plates.length; $('.big img', over).src = img(plates[pl].s); $('.pcap', over).innerHTML = plates[pl].cap; $('.pcnt', over).textContent = `${pl + 1} / ${plates.length}`; };
 /* 명단 분야: 작품은 한 분야에만 넣음 */
 const KIND = [
-  ['디자인', ['diinye', 'dah', 'geumsaek', 'psyche', 'i-like', 'dfoo', 'chok', 'silhouette', 'sinho', 'gongmyeong', 'x-gon', 'leon-pro', 'leon', 'chardesign', 'blender']],
-  ['기획', ['mementorium', 'seocheon', 'tagger', 'olympos', 'sunground', 'reader', 'winter', 'dripbag', 'cheonsang', 'chungo', 'pnr', 'webbook']],
-  ['실무', ['researcher', 'supporters']],
-  ['그 외', ['gyeop', 'donghae', 'practice3d', 'shepherd', 'chicken', 'taengniji', 'xmas', 'chuncheon']],
+  [T('디자인', 'Design'), ['diinye', 'dah', 'geumsaek', 'psyche', 'i-like', 'dfoo', 'chok', 'silhouette', 'sinho', 'gongmyeong', 'x-gon', 'leon-pro', 'leon', 'chardesign', 'blender']],
+  [T('기획', 'Planning'), ['mementorium', 'seocheon', 'tagger', 'olympos', 'sunground', 'reader', 'winter', 'dripbag', 'cheonsang', 'chungo', 'pnr', 'webbook']],
+  [T('실무', 'Work experience'), ['researcher', 'supporters']],
+  [T('그 외', 'More'), ['gyeop', 'donghae', 'practice3d', 'shepherd', 'chicken', 'taengniji', 'xmas', 'chuncheon']],
 ].map(([n, ids]) => [n, ids.map(id => ENTRIES[IDX[id]]).filter(Boolean)]);
-const entry = f => { const a = win(f.id), p = PROJECTS[f.id]; return `<li><a href="#${f.id}" ${location.hash && ENTRIES[at] === f ? 'aria-current="true"' : ''}><span class="th"><img src="${img(p.video ? p.poster : mainOf(f.id))}" alt="" loading="lazy">${a ? `<img class="r" src="${pic('rib-' + RIB[a.prize])}" alt="${a.prize}">` : ''}</span>${esc(f.name)}</a></li>`; };
+const entry = f => { const a = win(f.id), p = PROJECTS[f.id]; return `<li><a href="#${f.id}" ${location.hash && ENTRIES[at] === f ? 'aria-current="true"' : ''}><span class="th"><img src="${img(p.video ? p.poster : mainOf(f.id))}" alt="" loading="lazy">${a ? `<img class="r" src="${pic('rib-' + RIB[a.prize])}" alt="${EN ? EN.prize[a.prize][0] : a.prize}">` : ''}</span>${esc(f.name)}</a></li>`; };
 const listOf = k => k === 'won' ? ENTRIES.filter(f => win(f.id)).map(entry).join('') : k === 'all' ? KIND.map(([n, fs]) => `<li class="hd">${n}</li>` + fs.map(entry).join('')).join('') : KIND[k][1].map(entry).join('');
-const roster = () => openOver(`<section class="roster"><div class="bar"><h2>출전 명단</h2><button type="button" class="x">닫기</button></div><div class="picks">${[['won', '상 받은 작품', ENTRIES.filter(f => win(f.id)).length], ...KIND.map(([n, fs], i) => [i, n, fs.length]), ['all', '모두', N]].map(([k, n, c]) => `<button type="button" data-pick="${k}" aria-pressed="${k === 'won'}">${n} ${c}점</button>`).join('')}</div><ul>${listOf('won')}</ul></section>`, '출전 명단');
+const roster = () => openOver(`<section class="roster"><div class="bar"><h2>${T('출전 명단', 'All entries')}</h2><button type="button" class="x">${T('닫기', 'Close')}</button></div><div class="picks">${[['won', T('상 받은 작품', 'Award winners'), ENTRIES.filter(f => win(f.id)).length], ...KIND.map(([n, fs], i) => [i, n, fs.length]), ['all', T('모두', 'All'), N]].map(([k, n, c]) => `<button type="button" data-pick="${k}" aria-pressed="${k === 'won'}">${n} ${T(c + '점', c)}</button>`).join('')}</div><ul>${listOf('won')}</ul></section>`, T('출전 명단', 'All entries'));
 
 /* ---------- 조작 ---------- */
 const route = () => show(IDX[decodeURIComponent(location.hash.slice(1))] ?? 0);
@@ -280,7 +291,7 @@ addEventListener('resize', () => { place(); paging(0); });
 
 /* ---------- 주인 고개, 헛간 문 ---------- */
 let mx = .5; addEventListener('pointermove', e => { mx = e.clientX / innerWidth; });
-face.onclick = () => { if ($('.moo')) return; const s = document.createElement('span'); s.className = 'moo'; s.textContent = ['음메', '잘 키웠지? 음메', '음메에'][Math.random() * 3 | 0]; stage.append(s); setTimeout(() => s.remove(), 1500); };
+face.onclick = () => { if ($('.moo')) return; const s = document.createElement('span'); s.className = 'moo'; s.textContent = T(['음메', '잘 키웠지? 음메', '음메에'], ['Moo', 'Raised it well, huh? Moo', 'Moooo'])[Math.random() * 3 | 0]; stage.append(s); setTimeout(() => s.remove(), 1500); };
 if (!still) { let n = 0; setInterval(() => { n++; face.style.setProperty('--a', (Math.max(-1, Math.min(1, (mx - .36) * 1.7)) * 6 + Math.sin(n * .3) * 1.5).toFixed(1) + 'deg'); }, 160); }
 place(); route(); if (!location.hash) roster(); // '작품 구경'으로 들어오면 출전 명단부터
 const doors = $('#doors');

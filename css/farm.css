@@ -75,3 +75,14 @@ h1 img:nth-child(3) { height: 104%; margin-left: 3cqh; transform: rotate(-2deg) 
   .t1 { left: -26px; } .t2 { right: -26px; }
 }
 @media (prefers-reduced-motion: reduce) { #tabs a { transition: none; } #tabs a.torn { animation: none; visibility: hidden; } }
+
+/* 영어판: FARM은 옆으로 긴 글자라 제목을 조금 낮춤 */
+:lang(en) h1 { height: min(31cqh, 15cqw); top: 12.5%; }
+:lang(en) h1 img:nth-child(3) { height: 92%; margin-left: 2.4cqh; }
+:lang(en) #tabs a span { line-height: 1.02; text-align: center; }
+:lang(en) .free { font-size: 6cqh; }
+@media (max-aspect-ratio: 1/1) {
+  :lang(en) h1 { height: auto; top: 5.5%; gap: 0; }
+  :lang(en) h1 img:nth-child(n) { width: 21cqw; height: auto; margin-left: 0; } :lang(en) h1 img:nth-child(2) { width: 26cqw; margin-left: -1.4cqw; } :lang(en) h1 img:nth-child(3) { width: 48cqw; }
+  :lang(en) .line { font-size: 5.8cqw; } :lang(en) .free { font-size: 6.4cqw; }
+}

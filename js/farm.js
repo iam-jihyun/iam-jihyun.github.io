@@ -1,4 +1,5 @@
 // MW 팜 전단지. 종이 조각을 손으로 한 칸씩 옮겨 찍은 것처럼 1초에 10번만 움직임.
+const EN = document.documentElement.lang === 'en', T = (ko, en) => EN ? en : ko; // en.html 쪽은 영어로
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const src = n => `images/farm/${n}.webp?3`;
@@ -6,7 +7,16 @@ const poster = $('#poster'), cut = $('#cut');
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // 쪽지: [글자, 갈 곳, 큰 방이면 1]. null은 누가 벌써 뜯어 간 자리.
-const TABS = [
+const TABS = EN ? [
+  ['About me', 'owner-en.html', 1],
+  ['Work', 'contest-en.html', 1],
+  ['Diinye', 'contest-en.html#diinye'],
+  ['Fluid<br>Boundaries', 'contest-en.html#dah'],
+  null,
+  ['Golden<br>Lyricism', 'contest-en.html#geumsaek'],
+  ['Mementorium', 'contest-en.html#mementorium'],
+  ['Contact', 'letter-en.html', 1],
+] : [
   ['주인 소개', 'owner.html', 1],
   ['작품 구경', 'contest.html', 1],
   ['디인예', 'contest.html#diinye'],
@@ -37,8 +47,10 @@ const PIECES = [
 ];
 const BANDS = [['hill', 2, [56, 58], [50, 44]], ['field', 6, [39, 45], [34, 38]], ['front', 17, [13, 15], [12, 14]]];
 
+if (EN) { const SAY = { tractor: 'vroom', 'cow-stand': 'moo', 'cow-leap': 'moooo', 'cow-lie': 'moo', calf: 'moo?', 'cow-graze': 'munch', owner: 'Welcome. Moo' }; PIECES.forEach(p => { if (p[5]) p[5] = SAY[p[0]]; }); }
+
 const wide = () => innerWidth > innerHeight;
-$('h1').innerHTML = ['t-m', 't-w', 't-farm'].map(n => `<img src="${src(n)}" alt="" draggable="false">`).join('');
+$('h1').innerHTML = ['t-m', 't-w', T('t-farm', 't-farm-en')].map(n => `<img src="${src(n)}" alt="" draggable="false">`).join('');
 cut.innerHTML = BANDS.map(([n, z]) => `<div class="pc band" data-b="${n}" style="z-index:${z};background-image:url(${src(n)})"></div>`).join('')
   + PIECES.map(([n, , , z, , say], i) => `<${say ? 'button type="button"' : 'div'} class="pc" data-i="${i}" style="z-index:${z}" ${say ? `aria-label="${say}"` : 'aria-hidden="true"'}><img src="${src(n)}" alt="" draggable="false"></${say ? 'button' : 'div'}>`).join('')
   ;
@@ -63,6 +75,8 @@ CATS.forEach((c, i) => {
   cut.append(c.el);
   c.el.onclick = () => { c.vy = 5.4; say(c.el, c.say[Math.random() * 2 | 0]); };
 });
+
+if (EN) CATS.forEach((c, i) => { c.say = [['meow', 'meeow'], ['mew', 'meow meow'], ['mrow', 'meow?']][i]; c.el.setAttribute('aria-label', 'Cat'); });
 
 let W = 1, H = 1;
 function place() {
