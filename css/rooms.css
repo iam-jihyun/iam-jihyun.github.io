@@ -67,7 +67,13 @@ header a:focus-visible, #flip:focus-visible, .foot button:focus-visible, #again:
 #box img { height: 100%; display: block; } #box .shut { position: absolute; left: 0; bottom: 0; visibility: hidden; }
 #box.shut .open { visibility: hidden; } #box.shut .shut { visibility: visible; }
 #box.hop { animation: hop .4s steps(4); } @keyframes hop { 40% { transform: translateY(-14px) rotate(2deg); } }
-form.send, #done { position: absolute; right: 7vw; top: 50%; width: min(560px, 46vw); max-height: calc(100svh - 150px); margin-top: -10px; translate: 0 -50%; rotate: .7deg; padding: clamp(20px, 3.6svh, 38px) clamp(22px, 2.8vw, 42px); background: var(--paper); box-shadow: 0 10px 24px rgba(40, 25, 10, .4); overflow: auto; }
+form.send, #done { position: absolute; right: 7vw; top: 50%; width: min(560px, 46vw); max-height: calc(100svh - 150px); margin-top: -10px; translate: 0 -50%; rotate: .7deg; padding: clamp(20px, 3.6svh, 38px) clamp(22px, 2.8vw, 42px); filter: drop-shadow(0 7px 9px rgba(40, 25, 10, .45)); }
+/* 농장 홍보지를 찢어 뒷면에 쓰는 편지: 인쇄가 살짝 비치고, 접힌 모서리에 앞면이 보임 */
+form.send::before, form.send::after, #done::before, #done::after { content: ""; position: absolute; z-index: -1; inset: -6px; background: #fff; clip-path: var(--torn-out); }
+form.send::after, #done::after { background: url(../images/farm/paper.webp) 0 0 / 900px, url(../images/farm/back.webp) 50% 0 / cover; background-blend-mode: multiply; clip-path: var(--torn-in); }
+form.send::before { clip-path: var(--ear-out); } form.send::after { clip-path: var(--ear-in); }
+.ear { position: absolute; right: 0; bottom: 0; width: 72px; height: 72px; filter: drop-shadow(-2px -2px 3px rgba(40, 25, 10, .45)); pointer-events: none; }
+.ear::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 38%, rgba(40, 20, 5, .35) 50%), url(../images/farm/ear.webp) 0 0 / 120px; clip-path: polygon(3% 5%, 20% 1%, 41% 4%, 66% 0, 100% 2%, 2% 100%, 0 71%, 4% 46%, 1% 24%); }
 form h1, #done h2 { font: 400 clamp(29px, 4.6svh, 42px)/1.1 "Do Hyeon"; }
 label { display: block; margin-top: clamp(9px, 1.8svh, 18px); font-weight: 650; }
 input, textarea { display: block; width: 100%; padding: 6px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; font-weight: 450; font-size: 18px; }
@@ -78,7 +84,8 @@ input:focus, textarea:focus { outline: 0; background-color: #fdeeb9; }
 .form-note { font-weight: 600; line-height: 1.35; }
 #done p { margin: 10px 0 20px; font-size: 19px; } #done:focus { outline: 0; } #again { background: var(--yellow); }
 .ways { position: absolute; z-index: 6; right: 7vw; bottom: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-.ways a { padding: 5px 12px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; } .ways a:hover { background: var(--red); }
+.ways { filter: drop-shadow(0 3px 4px rgba(30, 20, 5, .5)); }
+.ways a { padding: 9px 18px 8px; background: url(../images/farm/paper.webp) 40% 30% / 900px #fffdf4; background-blend-mode: multiply; clip-path: var(--torn-scrap); font-weight: 650; text-decoration: none; rotate: -1deg; } .ways a:hover { background-color: #fabc1e; } .ways a:focus-visible { outline: 0; box-shadow: inset 0 0 0 4px var(--blue); }
 #env { position: fixed; left: 0; top: 0; z-index: 12; } #cat { position: fixed; left: 0; top: 0; z-index: 13; width: min(40svh, 62vw); }
 
 @media (max-aspect-ratio: 1/1) {
@@ -95,7 +102,7 @@ input:focus, textarea:focus { outline: 0; background-color: #fdeeb9; }
   #flowers img:nth-child(4) { display: none; } #flowers img:nth-child(n) { width: 42vw; } #flowers img:nth-child(1) { left: 72vw; top: 6%; } #flowers img:nth-child(2) { left: -20vw; top: 22%; } #flowers img:nth-child(3) { left: -14vw; bottom: 0; } #flowers img:nth-child(5) { left: 74vw; bottom: 0; z-index: 1; }
   .letter { min-height: 660px; }
   #box { height: 37svh; left: 5vw; bottom: auto; top: 62px; } .cow { left: auto; right: 4%; bottom: 66%; width: 40vw; } .hill { height: 72%; } .field { height: 62%; } .letter > .front { height: 9%; }
-  form.send, #done { left: 14px; right: 14px; width: auto; top: auto; bottom: 68px; translate: none; rotate: none; margin: 0; padding: 18px 18px 16px; } form h1, #done h2 { font-size: 27px; } label { margin-top: 8px; } textarea { height: 102px; } .foot { margin-top: 12px; }
+  form.send, #done { left: 14px; right: 14px; width: auto; top: auto; bottom: 68px; translate: none; rotate: none; margin: 0; padding: 18px 18px 16px; } form h1, #done h2 { font-size: 27px; } label { margin-top: 8px; } textarea { height: 102px; } .foot { margin-top: 12px; } .foot { flex-wrap: wrap; gap: 8px; } .form-note { order: -1; width: 100%; } .form-note:empty { display: none; }
   .ways { left: 14px; right: 14px; bottom: 16px; justify-content: center; }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 720px) { form.send { padding: 16px 30px; margin-top: 4px; } form h1 { font-size: 27px; } label { margin-top: 7px; line-height: 1.35; } input { padding: 3px 2px; } .foot { margin-top: 8px; } .foot button { font-size: 22px; padding: 9px 16px 6px; } textarea { height: 102px; } .letter { min-height: 560px; } .ways { bottom: 10px; } }
