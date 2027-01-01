@@ -20,7 +20,6 @@ function header() {
         <a href="portfolio.html">PORTFOLIO</a>
         <div class="sub">${CATEGORY_ORDER.map(c => `<a href="category.html?c=${c}">${esc(CATEGORIES[c].label)}</a>`).join('')}</div>
         <a href="#contact">CONTACT</a>
-        <a class="ig" href="${SITE.instagram}" target="_blank" rel="noopener">INSTAGRAM ↗</a>
       </div>
     </nav>
   </header>`;

@@ -8,7 +8,6 @@ function img(id) {
 
 const SITE = {
   name: 'LEE JIHYUN',
-  instagram: 'https://www.instagram.com/hi_ixoxi?igsh=cnFoeXE1NWxweGdp',
   avatar: 'a3c153_b79a53f203ca4892958a2fe6e0c9a822~mv2.png',
   avatarHover: 'a3c153_e1410a1d129d42b6b093bf4c361c88ed~mv2.png',
   phone: '',
